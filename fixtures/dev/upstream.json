@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "dev-payments-upstream",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "app": "payments",
+      "incident": "dev-payments-upstream",
+      "id": "dev-payments-upstream-1",
+      "metric": "gateway_queue_depth",
+      "value": 12,
+      "source": "synthetic-replay"
+    },
+    {
+      "app": "payments",
+      "incident": "dev-payments-upstream",
+      "id": "dev-payments-upstream-2",
+      "metric": "processor_p95_ms",
+      "value": 950,
+      "source": "synthetic-replay"
+    }
+  ]
+}

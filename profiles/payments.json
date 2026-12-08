@@ -1,0 +1,15 @@
+{
+  "app": "payments",
+  "probes": [
+    {
+      "metric": "gateway_queue_depth",
+      "above": 100,
+      "hypothesis": "Gateway queue saturation"
+    },
+    {
+      "metric": "processor_p95_ms",
+      "above": 750,
+      "hypothesis": "Upstream processor latency"
+    }
+  ]
+}

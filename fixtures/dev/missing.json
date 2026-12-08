@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "dev-payments-missing",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "app": "payments",
+      "incident": "dev-payments-missing",
+      "id": "dev-payments-missing-1",
+      "metric": "gateway_queue_depth",
+      "value": 12,
+      "source": "synthetic-replay"
+    }
+  ]
+}

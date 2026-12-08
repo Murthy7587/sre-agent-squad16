@@ -1,0 +1,130 @@
+{
+  "$defs": {
+    "Alert": {
+      "additionalProperties": false,
+      "properties": {
+        "app": {
+          "title": "App",
+          "type": "string"
+        },
+        "incident": {
+          "title": "Incident",
+          "type": "string"
+        },
+        "symptom": {
+          "title": "Symptom",
+          "type": "string"
+        }
+      },
+      "required": [
+        "app",
+        "incident",
+        "symptom"
+      ],
+      "title": "Alert",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "app": {
+          "title": "App",
+          "type": "string"
+        },
+        "incident": {
+          "title": "Incident",
+          "type": "string"
+        },
+        "metric": {
+          "title": "Metric",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "app",
+        "incident",
+        "metric",
+        "value",
+        "source"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alert": {
+      "$ref": "#/$defs/Alert"
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "inconclusive"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "assessment": {
+      "title": "Assessment",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "calls": {
+      "title": "Calls",
+      "type": "integer"
+    },
+    "gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gaps",
+      "type": "array"
+    },
+    "trace": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Trace",
+      "type": "array"
+    }
+  },
+  "required": [
+    "alert",
+    "status",
+    "assessment",
+    "citations",
+    "evidence",
+    "calls",
+    "gaps",
+    "trace"
+  ],
+  "title": "IncidentBrief",
+  "type": "object"
+}

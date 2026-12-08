@@ -1,0 +1,10 @@
+{
+  "app": "orders",
+  "probes": [
+    {
+      "metric": "worker_backlog",
+      "above": 80,
+      "hypothesis": "Orders worker backlog"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "dev-payments-queue",
+    "symptom": "HTTP 504"
+  },
+  "status": "supported",
+  "assessment": "Gateway queue saturation",
+  "citations": [
+    "dev-payments-queue-1",
+    "dev-payments-queue-2"
+  ],
+  "evidence": [
+    {
+      "id": "dev-payments-queue-1",
+      "app": "payments",
+      "incident": "dev-payments-queue",
+      "metric": "gateway_queue_depth",
+      "value": 180.0,
+      "source": "synthetic-replay"
+    },
+    {
+      "id": "dev-payments-queue-2",
+      "app": "payments",
+      "incident": "dev-payments-queue",
+      "metric": "processor_p95_ms",
+      "value": 180.0,
+      "source": "synthetic-replay"
+    }
+  ],
+  "calls": 2,
+  "gaps": [],
+  "trace": [
+    "Consider Gateway queue saturation",
+    "Consider Upstream processor latency",
+    "gateway_queue_depth: 180.0 > 100.0",
+    "processor_p95_ms: 180.0 <= 750.0"
+  ]
+}

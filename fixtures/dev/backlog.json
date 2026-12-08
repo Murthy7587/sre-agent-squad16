@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "orders",
+    "incident": "dev-orders-backlog",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "app": "orders",
+      "incident": "dev-orders-backlog",
+      "id": "dev-orders-backlog-1",
+      "metric": "worker_backlog",
+      "value": 120,
+      "source": "synthetic-replay"
+    }
+  ]
+}

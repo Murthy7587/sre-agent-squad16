@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "Probe": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "above": {
+          "title": "Above",
+          "type": "number"
+        },
+        "hypothesis": {
+          "minLength": 1,
+          "title": "Hypothesis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "above",
+        "hypothesis"
+      ],
+      "title": "Probe",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "app": {
+      "title": "App",
+      "type": "string"
+    },
+    "probes": {
+      "items": {
+        "$ref": "#/$defs/Probe"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Probes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "app",
+    "probes"
+  ],
+  "title": "AppProfile",
+  "type": "object"
+}
