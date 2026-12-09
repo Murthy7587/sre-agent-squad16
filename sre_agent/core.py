@@ -1,9 +1,12 @@
 from .contracts import IncidentBrief
 from .memory import IncidentMemory
 from .rag import retrieve
+from .planner import DeterministicPlanner
+from .tracing import RunTrace
 
 
-async def investigate(profile, alert, read, limit=4, lookup=retrieve, memory=None):
+async def investigate(profile, alert, read, limit=4, lookup=retrieve, memory=None,
+                      planner=None, run_trace=None):
     if profile.app != alert.app:
         raise ValueError("alert and profile apps differ")
     if not 1 <= limit <= 16:
@@ -13,13 +16,32 @@ async def investigate(profile, alert, read, limit=4, lookup=retrieve, memory=Non
     trace = [f"Consider {probe.hypothesis}" for probe in probes]
     gaps, matches = [], []
     calls = 0
-    for probe in probes:
+    planner = planner or DeterministicPlanner()
+    run_trace = run_trace or RunTrace()
+    allowed = {p.metric: p for p in profile.probes}
+    remaining = {p.metric: allowed[p.metric] for p in probes if p.metric in allowed}
+    if len(remaining) != len(probes):
+        raise ValueError("lookup returned unapproved or duplicate probes")
+    while remaining:
         if calls == limit:
             gaps.append("tool budget exhausted")
             break
+        with run_trace.span("planner.choose") as event:
+            metric = await planner.choose(alert, tuple(remaining.values()), tuple(memory.recall()))
+            if metric is None:
+                gaps.append("planner stopped before completing evidence checks")
+                event["outcome"] = "stopped"
+                break
+            if metric not in remaining:
+                raise ValueError("planner requested an unapproved or repeated metric")
+            probe = remaining.pop(metric)
+            event["metric"] = metric
         calls += 1
         try:
-            rows = await read(alert, probe.metric)
+            with run_trace.span("mcp.read_metric") as event:
+                event["metric"] = probe.metric
+                rows = await read(alert, probe.metric)
+                event["observations"] = len(rows)
             if len(rows) != 1:
                 raise ValueError("expected one observation")
             row = rows[0]

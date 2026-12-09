@@ -24,3 +24,18 @@ The equivalent module entry point is `python -m sre_agent.cli`. Output is one JS
 | orders | backlog.json | Orders worker backlog |
 
 For example, run `sre-agent --profile profiles/orders.json --replay fixtures/dev/backlog.json`. The orders replay uses the same client, server and core. See [sample input](fixtures/dev/queue.json), [sample output](examples/queue-brief.json) and [contract handoff](docs/handoff.md). These synthetic examples and expected outcomes are public to developers. Keep evaluation holdouts outside this tree.
+
+## Planner and trace hooks
+
+Use `--tracing local` on a replay to emit JSON events on stderr for planner decisions,
+MCP reads and the investigation outcome. Filter stderr for JSON lines to exclude
+MCP diagnostics. Each event carries the same run ID and its own elapsed time.
+The incident brief stays on stdout. Use citation IDs to look up supporting evidence.
+
+The CLI flags override SRE_AGENT_PLANNER and SRE_AGENT_TRACING. Defaults are
+deterministic and off. See .env.example for environment names. The llm planner
+and langsmith trace mode are reserved integration points and exit with an explicit
+placeholder error when selected. Neither connects to a provider. Implement
+LLMPlanner.choose in sre_agent/planner.py and LangSmithSink in sre_agent/tracing.py.
+Once implemented, the sink should accept event dictionaries as a callable.
+The core enforces the probe allowlist, budget, evidence scope and conclusion rules.
