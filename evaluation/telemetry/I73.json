@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I73",
+    "app": "checkout",
+    "symptom": "Checkout response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I73-E1",
+      "incident": "I73",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 77,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I73-E2",
+      "incident": "I73",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 389,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

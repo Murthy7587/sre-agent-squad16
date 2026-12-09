@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I61",
+    "app": "checkout",
+    "symptom": "Checkout response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I61-E1",
+      "incident": "I61",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 3,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I45",
+    "app": "checkout",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": [
+    {
+      "id": "I45-E2",
+      "incident": "I45",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 117,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I45-E1",
+      "incident": "I45",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 223,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

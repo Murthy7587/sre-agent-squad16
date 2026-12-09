@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I23",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I23-E2",
+      "incident": "I23",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 382,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I23-E1",
+      "incident": "I23",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 143,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

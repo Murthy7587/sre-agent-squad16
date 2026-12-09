@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I51",
+    "app": "checkout",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": [
+    {
+      "id": "I51-E2",
+      "incident": "I51",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 206,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I71",
+    "app": "checkout",
+    "symptom": "Slow checkout response"
+  },
+  "evidence": [
+    {
+      "id": "I71-E2",
+      "incident": "I71",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 425,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

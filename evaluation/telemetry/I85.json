@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I85",
+    "app": "orders",
+    "symptom": "Order completion delayed"
+  },
+  "evidence": [
+    {
+      "id": "I85-E1",
+      "incident": "I85",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 156,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

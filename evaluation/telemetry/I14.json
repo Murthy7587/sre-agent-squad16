@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I14",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I14-E2",
+      "incident": "I14",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 1353,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I14-E1",
+      "incident": "I14",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 47,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

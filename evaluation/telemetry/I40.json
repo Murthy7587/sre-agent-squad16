@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "incident": "I40",
+    "app": "payments",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "id": "I40-E1",
+      "incident": "I40",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 81,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I40-E1b",
+      "incident": "I40",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 84,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I40-E2",
+      "incident": "I40",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 573,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

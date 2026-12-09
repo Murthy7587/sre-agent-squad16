@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I77",
+    "app": "orders",
+    "symptom": "Orders processing delayed"
+  },
+  "evidence": [
+    {
+      "id": "I77-E1",
+      "incident": "I77",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 158,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

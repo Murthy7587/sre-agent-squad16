@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I36",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I36-E2",
+      "incident": "I36",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 1442,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I36-E1",
+      "incident": "I36",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 93,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

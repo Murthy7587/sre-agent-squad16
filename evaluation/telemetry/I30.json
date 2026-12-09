@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "incident": "I30",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I30-E1",
+      "incident": "I30",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 72,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I30-E2",
+      "incident": "I30",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 498,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I30-E2b",
+      "incident": "I30",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 501,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

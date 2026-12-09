@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I35",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I35-E2",
+      "incident": "I35",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 684,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I35-E1",
+      "incident": "I35",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 140,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

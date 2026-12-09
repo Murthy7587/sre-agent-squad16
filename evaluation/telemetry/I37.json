@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I37",
+    "app": "payments",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "id": "I37-E1",
+      "incident": "I37",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 170,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I37-E2",
+      "incident": "I37",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 1170,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

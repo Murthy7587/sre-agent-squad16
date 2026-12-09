@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "incident": "I20",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I20-E1b",
+      "incident": "I20",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 47,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I20-E2",
+      "incident": "I20",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 199,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I20-E1",
+      "incident": "I20",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 44,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

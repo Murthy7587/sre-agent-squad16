@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I32",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I32-E2",
+      "incident": "I32",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 750,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I32-E1",
+      "incident": "I32",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 18,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

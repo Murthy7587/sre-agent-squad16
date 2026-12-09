@@ -60,12 +60,12 @@ Swap the replay filename to compare the JSON brief's assessment, citations, and 
 | checkout-at-limit.json | 200 / 800 | Inconclusive because neither exceeds its threshold |
 | checkout-no-data.json | Both missing | Inconclusive with a gap for each missing metric |
 
-## Synthetic incident dataset v1
+## Synthetic incident dataset v2
 
 Start with [the evaluation rubric and expected outcomes](evaluation/expected.json).
-The 12 development cases scope five diagnosable conditions across payments, checkout
+The 100 development cases scope five diagnosable conditions across payments, checkout
 and orders, plus abstention for ambiguous signals, exact thresholds, missing or
-duplicate telemetry and an exhausted budget. IDs I01–I12 join labels to replays.
+duplicate telemetry and an exhausted budget. IDs I01–I100 join labels to replays.
 The [runbook corpus](runbooks/) supplies three app-scoped Markdown documents for RAG
 ingestion. Each has a stable document ID, version, symptom, approved probes and
 interpretation. The current CLI uses profile lookup; retrieval quality is a separate test.
@@ -86,3 +86,5 @@ I03 has both an elevated gateway queue and a slow processor. Inspect the two obs
 and the inconclusive brief. Compare I01 and I02 to see the same alert with just one breach.
 The scorer checks the alert, disposition, supported assessment, expected gap, citation
 IDs and call budget. It exits nonzero for failed checks.
+
+The original I01–I12 are preserved. I13–I44 cover payments, I45–I76 cover checkout, and I77–I100 cover orders. The additions vary metric values, alert wording, evidence order and missing or duplicate readings within the five existing diagnosis types.

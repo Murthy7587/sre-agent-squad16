@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I42",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I42-E2",
+      "incident": "I42",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 416,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I42-E1",
+      "incident": "I42",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 100,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

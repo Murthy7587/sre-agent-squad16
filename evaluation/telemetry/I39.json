@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I39",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I39-E2",
+      "incident": "I39",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 133,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

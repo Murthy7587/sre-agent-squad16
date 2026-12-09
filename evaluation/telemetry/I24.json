@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I24",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I24-E1",
+      "incident": "I24",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 79,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I24-E2",
+      "incident": "I24",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 1238,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

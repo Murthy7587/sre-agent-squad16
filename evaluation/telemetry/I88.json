@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I88",
+    "app": "orders",
+    "symptom": "Order completion delayed"
+  },
+  "evidence": [
+    {
+      "id": "I88-E1",
+      "incident": "I88",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 4,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I88-E1b",
+      "incident": "I88",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 7,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

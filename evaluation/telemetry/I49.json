@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I49",
+    "app": "checkout",
+    "symptom": "Checkout response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I49-E2",
+      "incident": "I49",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 921,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I49-E1",
+      "incident": "I49",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 261,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

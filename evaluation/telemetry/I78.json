@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I78",
+    "app": "orders",
+    "symptom": "Pending orders exceeded processing SLA"
+  },
+  "evidence": [
+    {
+      "id": "I78-E1",
+      "incident": "I78",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 58,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

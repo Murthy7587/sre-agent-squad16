@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I17",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I17-E2",
+      "incident": "I17",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 1207,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I17-E1",
+      "incident": "I17",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 164,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

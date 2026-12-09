@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I68",
+    "app": "checkout",
+    "symptom": "Slow checkout response"
+  },
+  "evidence": [
+    {
+      "id": "I68-E2",
+      "incident": "I68",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 1336,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I68-E1",
+      "incident": "I68",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 46,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "incident": "I72",
+    "app": "checkout",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": [
+    {
+      "id": "I72-E2",
+      "incident": "I72",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 740,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I72-E1",
+      "incident": "I72",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 37,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I72-E1b",
+      "incident": "I72",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 40,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

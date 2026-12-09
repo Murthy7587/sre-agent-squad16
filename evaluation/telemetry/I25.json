@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I25",
+    "app": "payments",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "id": "I25-E2",
+      "incident": "I25",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 507,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I25-E1",
+      "incident": "I25",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 191,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

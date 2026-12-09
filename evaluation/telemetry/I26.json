@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I26",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I26-E2",
+      "incident": "I26",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 923,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I26-E1",
+      "incident": "I26",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 91,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

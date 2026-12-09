@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I58",
+    "app": "checkout",
+    "symptom": "Checkout response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I58-E1",
+      "incident": "I58",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 43,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I58-E2",
+      "incident": "I58",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 1233,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

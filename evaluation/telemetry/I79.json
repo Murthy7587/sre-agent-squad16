@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I79",
+    "app": "orders",
+    "symptom": "Order completion delayed"
+  },
+  "evidence": [
+    {
+      "id": "I79-E1",
+      "incident": "I79",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 146,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

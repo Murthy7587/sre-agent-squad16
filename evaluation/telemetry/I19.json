@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I19",
+    "app": "payments",
+    "symptom": "HTTP 504"
+  },
+  "evidence": [
+    {
+      "id": "I19-E2",
+      "incident": "I19",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 149,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

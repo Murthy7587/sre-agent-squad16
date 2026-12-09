@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I29",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I29-E1",
+      "incident": "I29",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 52,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I41",
+    "app": "payments",
+    "symptom": "Payment authorization timed out"
+  },
+  "evidence": [
+    {
+      "id": "I41-E2",
+      "incident": "I41",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 68,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I41-E1",
+      "incident": "I41",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 67,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

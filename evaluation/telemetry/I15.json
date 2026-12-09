@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I15",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I15-E2",
+      "incident": "I15",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 322,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I15-E1",
+      "incident": "I15",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 140,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

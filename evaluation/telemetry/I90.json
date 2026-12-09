@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "incident": "I90",
+    "app": "orders",
+    "symptom": "Pending orders exceeded processing SLA"
+  },
+  "evidence": [
+    {
+      "id": "I90-E1",
+      "incident": "I90",
+      "app": "orders",
+      "metric": "worker_backlog",
+      "value": 17,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

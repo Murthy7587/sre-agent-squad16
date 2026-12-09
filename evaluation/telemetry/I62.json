@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "incident": "I62",
+    "app": "checkout",
+    "symptom": "Slow checkout response"
+  },
+  "evidence": [
+    {
+      "id": "I62-E2",
+      "incident": "I62",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 657,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I62-E1",
+      "incident": "I62",
+      "app": "checkout",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 72,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I62-E2b",
+      "incident": "I62",
+      "app": "checkout",
+      "metric": "inventory_p95_ms",
+      "value": 660,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}

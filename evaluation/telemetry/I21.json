@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "incident": "I21",
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "I21-E1",
+      "incident": "I21",
+      "app": "payments",
+      "metric": "gateway_queue_depth",
+      "value": 50,
+      "source": "synthetic-aggregate-v2"
+    },
+    {
+      "id": "I21-E2",
+      "incident": "I21",
+      "app": "payments",
+      "metric": "processor_p95_ms",
+      "value": 226,
+      "source": "synthetic-aggregate-v2"
+    }
+  ]
+}
