@@ -1,0 +1,8 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "dev-checkout-no-data",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": []
+}

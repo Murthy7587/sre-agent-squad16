@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "dev-checkout-at-limit",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": [
+    {
+      "app": "checkout",
+      "incident": "dev-checkout-at-limit",
+      "id": "checkout-at-limit-1",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 200,
+      "source": "synthetic-replay"
+    },
+    {
+      "app": "checkout",
+      "incident": "dev-checkout-at-limit",
+      "id": "checkout-at-limit-2",
+      "metric": "inventory_p95_ms",
+      "value": 800,
+      "source": "synthetic-replay"
+    }
+  ]
+}

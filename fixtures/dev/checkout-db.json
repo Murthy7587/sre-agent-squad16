@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "dev-checkout-db",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": [
+    {
+      "app": "checkout",
+      "incident": "dev-checkout-db",
+      "id": "checkout-db-1",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 640,
+      "source": "synthetic-replay"
+    },
+    {
+      "app": "checkout",
+      "incident": "dev-checkout-db",
+      "id": "checkout-db-2",
+      "metric": "inventory_p95_ms",
+      "value": 110,
+      "source": "synthetic-replay"
+    }
+  ]
+}

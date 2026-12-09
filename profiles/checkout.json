@@ -1,0 +1,15 @@
+{
+  "app": "checkout",
+  "probes": [
+    {
+      "metric": "db_pool_wait_p95_ms",
+      "above": 200,
+      "hypothesis": "Database connection pool contention"
+    },
+    {
+      "metric": "inventory_p95_ms",
+      "above": 800,
+      "hypothesis": "Slow inventory lookup"
+    }
+  ]
+}

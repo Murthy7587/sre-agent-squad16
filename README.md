@@ -39,3 +39,23 @@ placeholder error when selected. Neither connects to a provider. Implement
 LLMPlanner.choose in sre_agent/planner.py and LangSmithSink in sre_agent/tracing.py.
 Once implemented, the sink should accept event dictionaries as a callable.
 The core enforces the probe allowlist, budget, evidence scope and conclusion rules.
+
+## Replay a checkout timeout
+
+All five synthetic alerts have the same symptom. The checkout profile compares database
+connection-pool wait time against 200 ms and inventory lookup latency against 800 ms
+(both p95). From the repository root after setup, run:
+
+```sh
+python -m sre_agent.cli --profile profiles/checkout.json --replay fixtures/dev/checkout-db.json --tracing local
+```
+
+Swap the replay filename to compare the JSON brief's assessment, citations, and gaps.
+
+| Replay | Pool wait / inventory (ms) | Expected result |
+|---|---|---|
+| checkout-db.json | 640 / 110 | Database connection pool contention |
+| checkout-inventory.json | 35 / 1450 | Slow inventory lookup |
+| checkout-both.json | 640 / 1450 | Inconclusive because both probes breach |
+| checkout-at-limit.json | 200 / 800 | Inconclusive because neither exceeds its threshold |
+| checkout-no-data.json | Both missing | Inconclusive with a gap for each missing metric |
