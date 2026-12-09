@@ -88,3 +88,9 @@ The scorer checks the alert, disposition, supported assessment, expected gap, ci
 IDs and call budget. It exits nonzero for failed checks.
 
 The original I01–I12 are preserved. I13–I44 cover payments, I45–I76 cover checkout, and I77–I100 cover orders. The additions vary metric values, alert wording, evidence order and missing or duplicate readings within the five existing diagnosis types.
+
+## Exhaustive probe-state coverage
+
+The 100 varied replays cover 31 distinct combinations of application, ordered probe states and effective call budget. Run `python evaluation/score.py --matrix` for the separate 105-case suite with exactly one representative per combination. Each probe can be below, equal to or above threshold, missing, or duplicated. Payments and checkout each have two ordered probes and two effective budgets (one or both reads). Orders has one probe and one effective budget. Higher budgets are equivalent once all probes have been read.
+
+[evaluation/matrix/coverage.csv](evaluation/matrix/coverage.csv) maps each combination to its replay and all matching original incidents. Empty original-case cells identify prior gaps. Scope is the deterministic planner with valid incident-scoped inputs; transport failures, model variations and malformed inputs are separate dimensions.

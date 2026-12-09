@@ -1,0 +1,106 @@
+case,app,states_in_profile_order,call_budget,original_cases
+M001,checkout,below/below,1,I53 I63 I73
+M002,checkout,below/below,2,I50 I60 I70
+M003,checkout,below/equal,1,
+M004,checkout,below/equal,2,I64
+M005,checkout,below/above,1,
+M006,checkout,below/above,2,I06 I46 I48 I56 I58 I66 I68 I76
+M007,checkout,below/missing,1,
+M008,checkout,below/missing,2,I61
+M009,checkout,below/duplicate,1,
+M010,checkout,below/duplicate,2,I62
+M011,checkout,equal/below,1,
+M012,checkout,equal/below,2,I54 I74
+M013,checkout,equal/equal,1,
+M014,checkout,equal/equal,2,I07
+M015,checkout,equal/above,1,
+M016,checkout,equal/above,2,
+M017,checkout,equal/missing,1,
+M018,checkout,equal/missing,2,
+M019,checkout,equal/duplicate,1,
+M020,checkout,equal/duplicate,2,
+M021,checkout,above/below,1,
+M022,checkout,above/below,2,I05 I45 I47 I55 I57 I65 I67 I75
+M023,checkout,above/equal,1,
+M024,checkout,above/equal,2,
+M025,checkout,above/above,1,
+M026,checkout,above/above,2,I49 I59 I69
+M027,checkout,above/missing,1,
+M028,checkout,above/missing,2,I08
+M029,checkout,above/duplicate,1,
+M030,checkout,above/duplicate,2,
+M031,checkout,missing/below,1,
+M032,checkout,missing/below,2,I51 I71
+M033,checkout,missing/equal,1,
+M034,checkout,missing/equal,2,
+M035,checkout,missing/above,1,
+M036,checkout,missing/above,2,
+M037,checkout,missing/missing,1,
+M038,checkout,missing/missing,2,
+M039,checkout,missing/duplicate,1,
+M040,checkout,missing/duplicate,2,
+M041,checkout,duplicate/below,1,
+M042,checkout,duplicate/below,2,I52 I72
+M043,checkout,duplicate/equal,1,
+M044,checkout,duplicate/equal,2,
+M045,checkout,duplicate/above,1,
+M046,checkout,duplicate/above,2,
+M047,checkout,duplicate/missing,1,
+M048,checkout,duplicate/missing,2,
+M049,checkout,duplicate/duplicate,1,
+M050,checkout,duplicate/duplicate,2,
+M051,orders,below,1,I78 I84 I90 I96
+M052,orders,equal,1,I10 I81 I87 I93 I99
+M053,orders,above,1,I09 I77 I79 I83 I85 I89 I91 I95 I97
+M054,orders,missing,1,I80 I86 I92 I98
+M055,orders,duplicate,1,I12 I82 I88 I94 I100
+M056,payments,below/below,1,I21 I31 I41
+M057,payments,below/below,2,I18 I28 I38
+M058,payments,below/equal,1,
+M059,payments,below/equal,2,I32
+M060,payments,below/above,1,
+M061,payments,below/above,2,I02 I14 I16 I24 I26 I34 I36 I44
+M062,payments,below/missing,1,
+M063,payments,below/missing,2,I29
+M064,payments,below/duplicate,1,
+M065,payments,below/duplicate,2,I30
+M066,payments,equal/below,1,
+M067,payments,equal/below,2,I22 I42
+M068,payments,equal/equal,1,
+M069,payments,equal/equal,2,
+M070,payments,equal/above,1,
+M071,payments,equal/above,2,
+M072,payments,equal/missing,1,
+M073,payments,equal/missing,2,
+M074,payments,equal/duplicate,1,
+M075,payments,equal/duplicate,2,
+M076,payments,above/below,1,I11
+M077,payments,above/below,2,I01 I13 I15 I23 I25 I33 I35 I43
+M078,payments,above/equal,1,
+M079,payments,above/equal,2,
+M080,payments,above/above,1,
+M081,payments,above/above,2,I03 I17 I27 I37
+M082,payments,above/missing,1,
+M083,payments,above/missing,2,I04
+M084,payments,above/duplicate,1,
+M085,payments,above/duplicate,2,
+M086,payments,missing/below,1,
+M087,payments,missing/below,2,I19 I39
+M088,payments,missing/equal,1,
+M089,payments,missing/equal,2,
+M090,payments,missing/above,1,
+M091,payments,missing/above,2,
+M092,payments,missing/missing,1,
+M093,payments,missing/missing,2,
+M094,payments,missing/duplicate,1,
+M095,payments,missing/duplicate,2,
+M096,payments,duplicate/below,1,
+M097,payments,duplicate/below,2,I20 I40
+M098,payments,duplicate/equal,1,
+M099,payments,duplicate/equal,2,
+M100,payments,duplicate/above,1,
+M101,payments,duplicate/above,2,
+M102,payments,duplicate/missing,1,
+M103,payments,duplicate/missing,2,
+M104,payments,duplicate/duplicate,1,
+M105,payments,duplicate/duplicate,2,

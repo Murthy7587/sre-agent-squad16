@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "M029",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M029-E1",
+      "app": "checkout",
+      "incident": "M029",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 201,
+      "source": "synthetic-matrix"
+    },
+    {
+      "id": "M029-E2",
+      "app": "checkout",
+      "incident": "M029",
+      "metric": "inventory_p95_ms",
+      "value": 799,
+      "source": "synthetic-matrix"
+    },
+    {
+      "id": "M029-E3",
+      "app": "checkout",
+      "incident": "M029",
+      "metric": "inventory_p95_ms",
+      "value": 801,
+      "source": "synthetic-matrix"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "M038",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": []
+}

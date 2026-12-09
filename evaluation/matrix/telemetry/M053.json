@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "orders",
+    "incident": "M053",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M053-E1",
+      "app": "orders",
+      "incident": "M053",
+      "metric": "worker_backlog",
+      "value": 81,
+      "source": "synthetic-matrix"
+    }
+  ]
+}

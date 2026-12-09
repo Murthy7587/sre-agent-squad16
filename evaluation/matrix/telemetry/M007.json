@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "M007",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M007-E1",
+      "app": "checkout",
+      "incident": "M007",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 199,
+      "source": "synthetic-matrix"
+    }
+  ]
+}

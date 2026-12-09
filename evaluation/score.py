@@ -1,4 +1,5 @@
 """Score synthetic replays by running the public CLI from the repository root."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -8,6 +9,10 @@ import sys
 def main():
     root = Path(__file__).resolve().parents[1]
     suite = root / "evaluation"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--matrix", action="store_true", help="score one case per probe-state and budget combination")
+    if parser.parse_args().matrix:
+        suite = suite / "matrix"
     cases = json.loads((suite / "expected.json").read_text())
     passed = 0
     for case in cases:
@@ -32,6 +37,9 @@ def main():
             "citations": set(brief["citations"]) == citations,
             "budget": 0 < brief["calls"] <= case["max_calls"],
         }
+        if "gaps" in case:
+            checks["all gaps"] = brief["gaps"] == case["gaps"]
+            checks["probe count"] = brief["calls"] == case["max_calls"]
         failures = [name for name, ok in checks.items() if not ok]
         passed += not failures
         print(case["id"], "FAIL " + ", ".join(failures) if failures else "PASS", brief["assessment"])

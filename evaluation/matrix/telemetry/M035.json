@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "M035",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M035-E1",
+      "app": "checkout",
+      "incident": "M035",
+      "metric": "inventory_p95_ms",
+      "value": 801,
+      "source": "synthetic-matrix"
+    }
+  ]
+}

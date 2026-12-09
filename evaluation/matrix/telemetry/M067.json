@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "M067",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M067-E1",
+      "app": "payments",
+      "incident": "M067",
+      "metric": "gateway_queue_depth",
+      "value": 100,
+      "source": "synthetic-matrix"
+    },
+    {
+      "id": "M067-E2",
+      "app": "payments",
+      "incident": "M067",
+      "metric": "processor_p95_ms",
+      "value": 749,
+      "source": "synthetic-matrix"
+    }
+  ]
+}

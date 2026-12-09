@@ -1,0 +1,33 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "M074",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M074-E1",
+      "app": "payments",
+      "incident": "M074",
+      "metric": "gateway_queue_depth",
+      "value": 100,
+      "source": "synthetic-matrix"
+    },
+    {
+      "id": "M074-E2",
+      "app": "payments",
+      "incident": "M074",
+      "metric": "processor_p95_ms",
+      "value": 749,
+      "source": "synthetic-matrix"
+    },
+    {
+      "id": "M074-E3",
+      "app": "payments",
+      "incident": "M074",
+      "metric": "processor_p95_ms",
+      "value": 751,
+      "source": "synthetic-matrix"
+    }
+  ]
+}

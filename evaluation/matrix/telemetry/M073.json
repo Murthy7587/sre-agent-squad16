@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "M073",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "id": "M073-E1",
+      "app": "payments",
+      "incident": "M073",
+      "metric": "gateway_queue_depth",
+      "value": 100,
+      "source": "synthetic-matrix"
+    }
+  ]
+}
