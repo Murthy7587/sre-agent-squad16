@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "orders",
+    "incident": "I09",
+    "symptom": "Orders processing delayed"
+  },
+  "evidence": [
+    {
+      "id": "I09-E1",
+      "app": "orders",
+      "incident": "I09",
+      "metric": "worker_backlog",
+      "value": 105,
+      "source": "synthetic-aggregate-v1"
+    }
+  ]
+}

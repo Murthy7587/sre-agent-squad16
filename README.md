@@ -59,3 +59,30 @@ Swap the replay filename to compare the JSON brief's assessment, citations, and 
 | checkout-both.json | 640 / 1450 | Inconclusive because both probes breach |
 | checkout-at-limit.json | 200 / 800 | Inconclusive because neither exceeds its threshold |
 | checkout-no-data.json | Both missing | Inconclusive with a gap for each missing metric |
+
+## Synthetic incident dataset v1
+
+Start with [the evaluation rubric and expected outcomes](evaluation/expected.json).
+The 12 development cases scope five diagnosable conditions across payments, checkout
+and orders, plus abstention for ambiguous signals, exact thresholds, missing or
+duplicate telemetry and an exhausted budget. IDs I01–I12 join labels to replays.
+The [runbook corpus](runbooks/) supplies three app-scoped Markdown documents for RAG
+ingestion. Each has a stable document ID, version, symptom, approved probes and
+interpretation. The current CLI uses profile lookup; retrieval quality is a separate test.
+The [telemetry](evaluation/telemetry/) consists of synthetic incident-window aggregates.
+Each file holds an alert and zero or more metric observations with source and evidence IDs.
+The scoring process reads labels separately; only the profile, replay and budget enter
+the agent. These visible regression cases are for development. Reserve independently
+authored incidents and restricted labels for final evaluation.
+
+Run from the project root after setup:
+
+```sh
+python evaluation/score.py
+python -m sre_agent.cli --profile profiles/payments.json --replay evaluation/telemetry/I03.json --tracing local
+```
+
+I03 has both an elevated gateway queue and a slow processor. Inspect the two observations
+and the inconclusive brief. Compare I01 and I02 to see the same alert with just one breach.
+The scorer checks the alert, disposition, supported assessment, expected gap, citation
+IDs and call budget. It exits nonzero for failed checks.

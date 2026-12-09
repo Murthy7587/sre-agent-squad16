@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "I05",
+    "symptom": "Checkout requests timing out"
+  },
+  "evidence": [
+    {
+      "id": "I05-E1",
+      "app": "checkout",
+      "incident": "I05",
+      "metric": "db_pool_wait_p95_ms",
+      "value": 281,
+      "source": "synthetic-aggregate-v1"
+    },
+    {
+      "id": "I05-E2",
+      "app": "checkout",
+      "incident": "I05",
+      "metric": "inventory_p95_ms",
+      "value": 522,
+      "source": "synthetic-aggregate-v1"
+    }
+  ]
+}

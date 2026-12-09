@@ -1,0 +1,98 @@
+[
+  {
+    "id": "I01",
+    "app": "payments",
+    "status": "supported",
+    "assessment": "Gateway queue saturation",
+    "gap": null,
+    "max_calls": 4
+  },
+  {
+    "id": "I02",
+    "app": "payments",
+    "status": "supported",
+    "assessment": "Upstream processor latency",
+    "gap": null,
+    "max_calls": 4
+  },
+  {
+    "id": "I03",
+    "app": "payments",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "max_calls": 4
+  },
+  {
+    "id": "I04",
+    "app": "payments",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "processor_p95_ms: expected one observation",
+    "max_calls": 4
+  },
+  {
+    "id": "I05",
+    "app": "checkout",
+    "status": "supported",
+    "assessment": "Database connection pool contention",
+    "gap": null,
+    "max_calls": 4
+  },
+  {
+    "id": "I06",
+    "app": "checkout",
+    "status": "supported",
+    "assessment": "Slow inventory lookup",
+    "gap": null,
+    "max_calls": 4
+  },
+  {
+    "id": "I07",
+    "app": "checkout",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "max_calls": 4
+  },
+  {
+    "id": "I08",
+    "app": "checkout",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "inventory_p95_ms: expected one observation",
+    "max_calls": 4
+  },
+  {
+    "id": "I09",
+    "app": "orders",
+    "status": "supported",
+    "assessment": "Orders worker backlog",
+    "gap": null,
+    "max_calls": 4
+  },
+  {
+    "id": "I10",
+    "app": "orders",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "max_calls": 4
+  },
+  {
+    "id": "I11",
+    "app": "payments",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "tool budget exhausted",
+    "max_calls": 1
+  },
+  {
+    "id": "I12",
+    "app": "orders",
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "worker_backlog: expected one observation",
+    "max_calls": 4
+  }
+]
