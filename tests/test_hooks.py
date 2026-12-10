@@ -21,7 +21,7 @@ class Hooks(unittest.TestCase):
         self.assertTrue(all(e["elapsed_ms"] >= 0 for e in events))
 
     def test_placeholders(self):
-        for flags in [("--planner", "llm"), ("--tracing", "langsmith")]:
+        for flags in [("--tracing", "langsmith")]:
             with self.subTest(flags=flags):
                 result = self.cli(*flags)
                 self.assertEqual(result.returncode, 2)

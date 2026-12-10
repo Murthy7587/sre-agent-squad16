@@ -1,0 +1,117 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "P03",
+    "service": "payments-api",
+    "symptom": "Payment authorizations return HTTP 504; gateway queue and processor p95 are elevated.",
+    "start": "2026-12-10T03:00:00+00:00",
+    "end": "2026-12-10T03:05:00+00:00"
+  },
+  "telemetry": [
+    {
+      "id": "P03-L000",
+      "app": "payments",
+      "incident": "P03",
+      "service": "payments-api",
+      "timestamp": "2026-12-10T03:00:45+00:00",
+      "source": "synthetic/payments-api/log",
+      "kind": "log",
+      "message": "Authorization returned HTTP 504. Gateway detail unavailable; adapter log export interrupted.",
+      "level": "ERROR"
+    },
+    {
+      "id": "P03-M001",
+      "app": "payments",
+      "incident": "P03",
+      "service": "payment-gateway",
+      "timestamp": "2026-12-10T03:00:10+00:00",
+      "source": "synthetic/payment-gateway/metric",
+      "kind": "metric",
+      "message": "Gateway queue before degradation.",
+      "metric": "gateway_queue_depth",
+      "value": 18,
+      "unit": "requests"
+    },
+    {
+      "id": "P03-M002",
+      "app": "payments",
+      "incident": "P03",
+      "service": "payment-gateway",
+      "timestamp": "2026-12-10T03:02:30+00:00",
+      "source": "synthetic/payment-gateway/metric",
+      "kind": "metric",
+      "message": "Gateway queue after degradation.",
+      "metric": "gateway_queue_depth",
+      "value": 180,
+      "unit": "requests"
+    },
+    {
+      "id": "P03-M003",
+      "app": "payments",
+      "incident": "P03",
+      "service": "processor-adapter",
+      "timestamp": "2026-12-10T03:02:30+00:00",
+      "source": "synthetic/processor-adapter/metric",
+      "kind": "metric",
+      "message": "Incident-window processor p95 aggregate; spans are needed to identify which requests were delayed.",
+      "metric": "processor_p95_ms",
+      "value": 1400,
+      "unit": "ms"
+    },
+    {
+      "id": "P03-X-END",
+      "app": "payments",
+      "incident": "P03",
+      "service": "processor-adapter",
+      "timestamp": "2026-12-10T03:05:00+00:00",
+      "source": "synthetic/processor-adapter/log",
+      "kind": "log",
+      "message": "TLS_HANDSHAKE_FAILED at next window boundary.",
+      "level": "ERROR"
+    },
+    {
+      "id": "P03-X-OLD",
+      "app": "payments",
+      "incident": "P03",
+      "service": "processor-adapter",
+      "timestamp": "2026-12-10T02:59:50+00:00",
+      "source": "synthetic/processor-adapter/log",
+      "kind": "log",
+      "message": "NameResolutionFailure before the incident window.",
+      "level": "ERROR"
+    },
+    {
+      "id": "P03-X-OTHER",
+      "app": "payments",
+      "incident": "unrelated-incident",
+      "service": "processor-adapter",
+      "timestamp": "2026-12-10T03:00:35+00:00",
+      "source": "synthetic/processor-adapter/log",
+      "kind": "log",
+      "message": "Unrelated incident: certificate expired.",
+      "level": "ERROR"
+    },
+    {
+      "id": "P03-X-APP",
+      "app": "orders",
+      "incident": "P03",
+      "service": "processor-adapter",
+      "timestamp": "2026-12-10T03:00:35+00:00",
+      "source": "synthetic/processor-adapter/log",
+      "kind": "log",
+      "message": "Orders failure: certificate expired.",
+      "level": "ERROR"
+    },
+    {
+      "id": "P03-X-SERVICE",
+      "app": "payments",
+      "incident": "P03",
+      "service": "unrelated-service",
+      "timestamp": "2026-12-10T03:00:35+00:00",
+      "source": "synthetic/unrelated-service/log",
+      "kind": "log",
+      "message": "Unapproved service has DNS errors.",
+      "level": "ERROR"
+    }
+  ]
+}

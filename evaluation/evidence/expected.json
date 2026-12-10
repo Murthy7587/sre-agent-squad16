@@ -1,0 +1,23 @@
+[
+  {
+    "id": "P01",
+    "status": "likely",
+    "runbook": "PAY-LOG-processor",
+    "cause_terms": ["processor", "upstream"],
+    "signal_terms": ["timeout", "timed out", "deadline", "latency", "slow"]
+  },
+  {
+    "id": "P02",
+    "status": "likely",
+    "runbook": "PAY-LOG-pool",
+    "cause_terms": ["pool", "connection", "dispatch"],
+    "signal_terms": ["exhaust", "limit", "contention", "wait", "reduc"]
+  },
+  {
+    "id": "P03",
+    "status": "inconclusive",
+    "runbook": "PAY-LOG-gaps",
+    "cause_terms": [],
+    "signal_terms": []
+  }
+]

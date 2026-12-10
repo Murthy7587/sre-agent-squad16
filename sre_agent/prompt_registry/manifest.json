@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "base": {
+    "system": "base/system.md",
+    "rules": "base/rules.md"
+  },
+  "stages": {
+    "planning": "stages/planning.md",
+    "threshold_diagnosis": "stages/threshold-diagnosis.md",
+    "evidence_diagnosis": "stages/evidence-diagnosis.md"
+  },
+  "applications": {
+    "payments": {
+      "prompt": "applications/payments.md",
+      "pack": "applications/payments.json",
+      "runbook": "runbooks/payments.md",
+      "version": "2.0.0"
+    }
+  },
+  "customers": {}
+}

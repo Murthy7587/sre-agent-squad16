@@ -10,8 +10,13 @@ def main():
     root = Path(__file__).resolve().parents[1]
     suite = root / "evaluation"
     parser = argparse.ArgumentParser()
-    parser.add_argument("--matrix", action="store_true", help="score one case per probe-state and budget combination")
-    if parser.parse_args().matrix:
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--windows", action="store_true", help="score incident-window aggregates")
+    group.add_argument("--matrix", action="store_true", help="score one case per probe-state and budget combination")
+    args = parser.parse_args()
+    if args.windows:
+        suite = suite / "windows"
+    if args.matrix:
         suite = suite / "matrix"
     cases = json.loads((suite / "expected.json").read_text())
     passed = 0
