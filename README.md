@@ -78,9 +78,12 @@ authored incidents and restricted labels for final evaluation.
 Run from the project root after setup:
 
 ```sh
-python evaluation/score.py
+.venv/bin/python -m evaluation.run --suite core
 python -m sre_agent.cli --profile profiles/payments.json --replay evaluation/telemetry/I03.json --tracing local
 ```
+
+The evaluation framework runs on self-hosted MLflow; see [evaluation/README.md](evaluation/README.md)
+for setup and the workflow.
 
 I03 has both an elevated gateway queue and a slow processor. Inspect the two observations
 and the inconclusive brief. Compare I01 and I02 to see the same alert with just one breach.
@@ -91,6 +94,6 @@ The original I01–I12 are preserved. I13–I44 cover payments, I45–I76 cover 
 
 ## Exhaustive probe-state coverage
 
-The 100 varied replays cover 31 distinct combinations of application, ordered probe states and effective call budget. Run `python evaluation/score.py --matrix` for the separate 105-case suite with exactly one representative per combination. Each probe can be below, equal to or above threshold, missing, or duplicated. Payments and checkout each have two ordered probes and two effective budgets (one or both reads). Orders has one probe and one effective budget. Higher budgets are equivalent once all probes have been read.
+The 100 varied replays cover 31 distinct combinations of application, ordered probe states and effective call budget. Run `python -m evaluation.run --suite matrix` for the separate 105-case suite with exactly one representative per combination. Each probe can be below, equal to or above threshold, missing, or duplicated. Payments and checkout each have two ordered probes and two effective budgets (one or both reads). Orders has one probe and one effective budget. Higher budgets are equivalent once all probes have been read.
 
 [evaluation/matrix/coverage.csv](evaluation/matrix/coverage.csv) maps each combination to its replay and all matching original incidents. Empty original-case cells identify prior gaps. Scope is the deterministic planner with valid incident-scoped inputs; transport failures, model variations and malformed inputs are separate dimensions.
