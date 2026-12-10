@@ -8,6 +8,9 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["mcp==1.29.0", "pydantic==2.13.4"]
 
+[project.optional-dependencies]
+eval = ["mlflow==3.18.1", "pytest==9.0.2"]  # mlflow 3.4 is the make_judge floor; newer needed for SQLAlchemy 2.1
+
 [project.scripts]
 sre-agent = "sre_agent.cli:main"
 

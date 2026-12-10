@@ -1,0 +1,71 @@
+[
+  {
+    "app": "checkout",
+    "symptom": "Checkout requests timing out",
+    "expected_probes": [
+      "db_pool_wait_p95_ms",
+      "inventory_p95_ms"
+    ]
+  },
+  {
+    "app": "checkout",
+    "symptom": "Checkout response deadline exceeded",
+    "expected_probes": [
+      "db_pool_wait_p95_ms",
+      "inventory_p95_ms"
+    ]
+  },
+  {
+    "app": "checkout",
+    "symptom": "Slow checkout response",
+    "expected_probes": [
+      "db_pool_wait_p95_ms",
+      "inventory_p95_ms"
+    ]
+  },
+  {
+    "app": "orders",
+    "symptom": "Order completion delayed",
+    "expected_probes": [
+      "worker_backlog"
+    ]
+  },
+  {
+    "app": "orders",
+    "symptom": "Orders processing delayed",
+    "expected_probes": [
+      "worker_backlog"
+    ]
+  },
+  {
+    "app": "orders",
+    "symptom": "Pending orders exceeded processing SLA",
+    "expected_probes": [
+      "worker_backlog"
+    ]
+  },
+  {
+    "app": "payments",
+    "symptom": "Gateway response deadline exceeded",
+    "expected_probes": [
+      "gateway_queue_depth",
+      "processor_p95_ms"
+    ]
+  },
+  {
+    "app": "payments",
+    "symptom": "HTTP 504",
+    "expected_probes": [
+      "gateway_queue_depth",
+      "processor_p95_ms"
+    ]
+  },
+  {
+    "app": "payments",
+    "symptom": "Payment authorization timed out",
+    "expected_probes": [
+      "gateway_queue_depth",
+      "processor_p95_ms"
+    ]
+  }
+]
