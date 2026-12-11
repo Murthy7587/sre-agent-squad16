@@ -7,14 +7,15 @@
   "stages": {
     "planning": "stages/planning.md",
     "threshold_diagnosis": "stages/threshold-diagnosis.md",
-    "evidence_diagnosis": "stages/evidence-diagnosis.md"
+    "evidence_diagnosis": "stages/evidence-diagnosis.md",
+    "chat_followup": "stages/chat-followup.md"
   },
   "applications": {
     "payments": {
       "prompt": "applications/payments.md",
       "pack": "applications/payments.json",
       "runbook": "runbooks/payments.md",
-      "version": "2.0.0"
+      "version": "3.0.0"
     }
   },
   "customers": {}
