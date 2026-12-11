@@ -1,6 +1,6 @@
 # Payments evidence diagnosis
 
-Version: 2.2.0
+Version: 1.1.0
 
 This is a synthetic, read-only investigation manual, not a production operating
 procedure. Each level-two heading is one independently retrievable section;
