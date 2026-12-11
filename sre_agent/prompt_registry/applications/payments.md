@@ -1,6 +1,6 @@
 # Payments application prompt
 
-Version: 3.0.0
+Version: 1.1.0
 
 This is the application-specific system prompt. Add payments interpretation to the
 SRE system message; do not override its scope, permissions, stage or output schema.
