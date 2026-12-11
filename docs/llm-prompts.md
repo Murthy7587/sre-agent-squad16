@@ -47,6 +47,7 @@ high confidence with evidence gaps. It does not demand an exact threshold label.
 Invalid model responses fail explicitly rather than quietly substituting an
 apparently successful result. Reference checks cannot prove narrative correctness.
 
+## LangChain incident chat
 ## Legacy numeric replay turns
 
 For metric-only replays, when `--planner llm` is selected, the model receives:
