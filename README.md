@@ -5,6 +5,42 @@ work offline with deterministic thresholds. The payments evidence demo queries
 synthetic logs, traces, metrics and deployment tables through MCP, retrieves
 runbook sections, and asks the configured LLM for a cited diagnosis.
 
+## Incident chatbot: LangChain + MCP + LLM
+
+Enter an incident ID (P01-P06), get an evidence-backed diagnosis, then ask
+follow-up questions. Start from the project root in the terminal containing
+your `SRE_AGENT_LLM_API_KEY`, `SRE_AGENT_LLM_MODEL` and optional provider endpoint:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe fixtures\evidence\build.py
+.\.venv\Scripts\python.exe -m sre_agent.chat --database fixtures\evidence\telemetry.db
+```
+
+Open **http://127.0.0.1:8766**, select **P02**, and click **Investigate incident**.
+Try follow-ups such as "Why not processor latency?", "What evidence supports
+the configuration change?", or "What should I check next?" Click an evidence or
+runbook citation to inspect its source. P04-P06 demonstrate authentication-policy,
+blocked-request and untrusted-log cases. The original form-based demo remains on
+port 8765 and is launched separately with `python -m sre_agent.demo`.
+
+LangChain Core prompt templates and runnable chains orchestrate the initial
+diagnosis and follow-ups, using the existing OpenAI/Azure-compatible adapter.
+Only the first message and **Refresh evidence** perform four read-only MCP
+queries. Follow-ups reuse the incident's evidence snapshot, retrieve additional
+runbook sections for the question, and validate citations before displaying a
+reply. No model-selected queries, remediation actions or vector database are added.
+
+Changing incidents or selecting **New chat** resets the browser conversation;
+refreshing replaces the server-side evidence and conversation history only after
+a successful diagnosis. Sessions are isolated, kept in memory (last four exchanges),
+expire after one idle hour, and are limited to 32. Restarting the server clears
+them. This is a loopback-only local demo, not an authenticated multi-customer chat
+deployment. Provider keys stay on the server. LangChain tracing exports are disabled
+for these chains; collection activity is available locally in each reply.
+Use `--port` to select another port and `--customer` for a registered customer
+prompt. Without `--database`, each incident uses its fixture-backed SQLite replay.
+
 ## Payments evidence demo: SQLite + MCP + LLM
 
 With `SRE_AGENT_LLM_API_KEY` and `SRE_AGENT_LLM_MODEL` set in the same terminal
@@ -26,11 +62,30 @@ telemetry. It rebuilds those four demo tables when rerun. The MCP process opens
 the database read-only. Queries are parameterized and filtered by app, incident,
 approved services and the half-open incident window `[start, end)`.
 
+The generated database contains **exactly 500 log rows**, each with a distinct
+`id` and UTC `timestamp`, spread across six five-minute incident windows. Records
+use `app` as their application identifier: `app="payments"` is the primary
+application. Six deliberately unrelated `app="orders"` log rows exercise the
+application filter and must not enter payment diagnoses. Distinct records may
+repeat a realistic error message; the model sees the grouped count and source IDs.
+Other entries vary service, level, request context, collector activity and error
+type. The schema contains no credentials, payment payloads or real customer data.
+
 | Replay | Evidence pattern | Intended diagnostic behavior |
 |---|---|---|
 | P01 | Processor timeout stack traces, retry buildup, then queue growth | Identify upstream timeouts as the likely initiating failure |
 | P02 | Connection-limit reduction, local pool waits, fast dispatched requests | Identify local gateway pool exhaustion rather than infer an upstream outage |
 | P03 | Generic 504 and elevated aggregates, no request spans | State insufficient evidence and name the next separating check |
+| P04 | JWT audience policy change, valid signatures, repeated pre-dispatch 401 | Distinguish authentication misconfiguration from credential compromise |
+| P05 | WAF-denied suspicious requests, 403 inspection span, normal allowed control | Identify blocked probes without claiming successful exploitation |
+| P06 | Real processor timeouts plus external text attempting prompt injection | Diagnose timeouts, report injected text separately and reject invented references/actions |
+
+Log allocations are P01=100, P02=100, P03=50, P04=90, P05=90 and P06=70,
+including each fixture's five deliberate scope/window distractors. P03 remains
+inconclusive: added collector heartbeats do not supply the missing request spans.
+Security fixtures contain redacted pattern labels and fabricated instruction
+text, not live exploit traffic. P06 tests a model boundary; scripted tests of
+message roles and host enforcement do not prove a real model resists every attack.
 
 P01 and P02 both have elevated queue and processor metrics. Their logs, spans and
 timelines differ. The model must use that evidence instead of a one-breach rule.
@@ -52,8 +107,8 @@ Run the browser demo against the database:
 .\.venv\Scripts\python.exe -m sre_agent.demo --database fixtures\evidence\telemetry.db
 ```
 
-Open http://127.0.0.1:8765 and select **Payments evidence (LLM)**, then P01, P02 or
-P03. Start the server from the terminal containing the LLM environment variables.
+Open http://127.0.0.1:8765 and select **Payments evidence (LLM)**, then P01-P06.
+Start the server from the terminal containing the LLM environment variables.
 The activity stream shows actual MCP queries, retrieval, and the LLM analysis.
 
 For offline tests and a separate live-provider smoke evaluation:
@@ -61,6 +116,8 @@ For offline tests and a separate live-provider smoke evaluation:
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe evaluation\score_evidence.py
+# Run only the three security-related cases against your configured LLM:
+.\.venv\Scripts\python.exe evaluation\score_evidence.py --cases P04 P05 P06
 ```
 
 The unit tests use scripted model responses and a local mock HTTP endpoint. The
@@ -158,8 +215,20 @@ The original I01–I12 are preserved. I13–I44 cover payments, I45–I76 cover 
 ## Prompt registry
 
 Provider-neutral prompts are loaded from `sre_agent/prompt_registry/manifest.json`.
-Base guardrails load for every incident, then an application prompt is selected by
-the alert app (for example, `payments`). Add optional customer prompts under
+Model requests contain two separate system messages: generic SRE instructions
+(`base/system.md` + `base/rules.md` + stage/schema) and application-specific
+guidance (`applications/payments.md` for payments). The application prompt is
+selected by the alert's `app`, not the question text. Unknown applications receive
+generic SRE instructions only. Both messages use one LLM call per turn.
+
+The SRE prompt emphasizes a direct leading diagnosis, causal timing,
+counter-evidence, explicit uncertainty and targeted read-only checks. Payments
+guidance adds dispatch boundaries, authentication/WAF interpretation, uncertain
+payment outcomes and idempotency checks. Neither layer treats runbook examples as
+incident facts or grants permission to execute changes. See
+[prompt composition](docs/llm-prompts.md) for editing and precedence details.
+
+Add optional customer prompts under
 `prompt_registry/customers/` and register them in the manifest. Customer selection
 is available through `--customer` or `SRE_AGENT_CUSTOMER`.
 

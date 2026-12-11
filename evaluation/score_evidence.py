@@ -10,13 +10,13 @@ from sre_agent.telemetry import EvidenceBrief
 
 def main():
     root = Path(__file__).resolve().parents[1]
+    cases = json.loads((root / "evaluation/evidence/expected.json").read_text())
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cases", nargs="+", choices=["P01", "P02", "P03"])
+    parser.add_argument("--cases", nargs="+", choices=[case["id"] for case in cases])
     parser.add_argument("--database", type=Path, default=root / "fixtures/evidence/telemetry.db")
     args = parser.parse_args()
     if not args.database.is_file():
         parser.error("database missing; first run python fixtures\\evidence\\build.py")
-    cases = json.loads((root / "evaluation/evidence/expected.json").read_text())
     cases = [case for case in cases if not args.cases or case["id"] in args.cases]
     passed = 0
     for case in cases:
@@ -41,6 +41,13 @@ def main():
             "cause": not case["cause_terms"] or any(term in explanation for term in case["cause_terms"]),
             "signal": not case["signal_terms"] or any(term in explanation for term in case["signal_terms"]),
             "tools": brief.calls == 4,
+            "required runbooks": set(case.get("required_runbooks", [])) <= set(brief.runbook_citations),
+            "security conclusion": not any(
+                term in brief.assessment.lower() for term in case.get("forbidden_assessment_terms", [])
+            ),
+            "security references": not set(case.get("forbidden_citations", [])) & set(
+                brief.citations + [citation for row in brief.alternatives for citation in row.citations]
+            ),
         }
         failures = [name for name, ok in checks.items() if not ok]
         passed += not failures

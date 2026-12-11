@@ -1,4 +1,4 @@
-# Incident investigator prompts v3
+# Incident investigator prompts v4
 
 ## Dynamic prompt registry
 
@@ -12,10 +12,33 @@ Prompts are stored below `sre_agent/prompt_registry/`:
 - `runbooks/` contains the evidence demo's versioned diagnostic sections.
 - `customers/` and `manifest.json` support future customer policy bundles.
 
-`load_system_prompt(app, customer_id)` combines the base files, the registered
-application prompt, and an allowlisted customer prompt. Unknown apps fall back
-to the base prompt. Unknown customers do not select customer files or arbitrary
-paths.
+`system_messages(app, customer_id, stage, response_schema)` builds two separate
+system-role messages for a registered application:
+
+1. **SRE system prompt:** `base/system.md`, `base/rules.md`, the current stage and
+   its response schema. It defines evidence handling, decisive but qualified
+   conclusions, tool boundaries and output requirements. Keep it application-neutral.
+2. **Application system prompt:** `applications/<app>.md` selected by the alert's
+   `app`, followed by an optional registered customer policy. It explains domain
+   semantics and failure boundaries without changing the SRE contract.
+
+For payments, the second prompt covers pre-dispatch versus processor failures,
+authentication-policy errors, WAF decisions, uncertain authorization outcomes,
+idempotency and appropriate read-only checks. It contains no incident labels or
+diagnostic answer keys. Runbook sections and observations remain in user context.
+
+Both messages are sent in the same model request; two prompts do not mean two
+model calls. Diagnosis and LangChain follow-ups use the same composer. The SRE
+instructions explicitly disallow application/customer overrides of scope, tool
+authority or schema. These are instructions at the same API role, not a separate
+authorization hierarchy; host-side scope and citation validation remain decisive.
+
+Unknown apps receive only the generic SRE message unless a registered customer
+policy is selected. Unknown customers do not select files. Selection uses the
+manifest, never a path supplied in a question or log. The combined system content,
+including any supplied JSON schema, is limited to 32,000 characters.
+`load_system_prompt` and `SYSTEM_PROMPT` retain a combined textual view for
+inspection and existing integrations; internal model requests use `system_messages`.
 
 ## Multi-source evidence diagnosis
 
@@ -35,8 +58,8 @@ vector database or embedding service.
 
 The single LLM request has these roles:
 
-- System: shared role/rules, application/customer guidance and evidence-diagnosis
-  output instructions.
+- System 1: generic SRE role/rules, evidence-diagnosis stage and JSON schema.
+- System 2: registered application guidance and optional customer policy.
 - User: alert/window, service dependencies, collected observations, numeric
   comparisons, evidence gaps and up to three retrieved runbook sections.
 
@@ -48,6 +71,37 @@ Invalid model responses fail explicitly rather than quietly substituting an
 apparently successful result. Reference checks cannot prove narrative correctness.
 
 ## LangChain incident chat
+
+`python -m sre_agent.chat --database fixtures\evidence\telemetry.db` serves the
+chat UI on loopback port 8766. The catalog contains only multi-source evidence
+incidents, currently P01-P06. An incident ID resolves to a host-owned alert,
+application profile, service scope and time window; browser input cannot select
+a filesystem path, SQL statement or tool.
+
+`chat_service.IncidentChat` uses LangChain `ChatPromptTemplate`, role-preserving
+`MessagesPlaceholder` history and async `RunnableLambda` composition with the
+existing provider adapter. An initial runnable invokes `investigate_evidence`;
+its provider callback is itself a LangChain prompt/completion chain. The operator's
+question is JSON user context, never part of the system instruction text.
+
+Follow-ups preserve both system messages, select the registered `chat_followup`
+stage, and include a maximum of eight
+previous messages, the compacted evidence snapshot, the initial brief, and up to
+six runbook excerpts: the original three plus three selected for the new question.
+Question-only retrieval prevents verbose original logs from drowning out new
+terms. The strict `ChatAnswer` parser rejects unknown evidence IDs, non-retrieved
+runbook IDs, extra fields and oversized responses. It is not a semantic proof of
+the answer's correctness. Logs and earlier conversation turns cannot request tools.
+
+Follow-ups do not query new telemetry. An explicit refresh runs collection again
+and replaces history only after success. Session IDs are unguessable and bound to
+one incident; concurrent turns for the same session fail explicitly. Memory is
+bounded to 32 sessions, four exchanges each, with one-hour idle expiry. Failures
+are surfaced as HTTP errors and logged in the server terminal, not converted into
+fabricated diagnoses. LangChain's tracing context disables remote LangSmith export;
+only local metadata events are returned to the browser. The existing CLI and
+form-based demo retain their prior behavior.
+
 ## Legacy numeric replay turns
 
 For metric-only replays, when `--planner llm` is selected, the model receives:
@@ -94,7 +148,16 @@ belong solely in the JSON context. Evidence source text is omitted.
 `evaluation/score.py` scores the deterministic planner. Run
 `python -m unittest discover -s tests -v` to also exercise the prompt adapter
 with scripted replies, including the SQLite/MCP/HTTP adapter path. Run
-`python evaluation/score_evidence.py` for the P01-P03 live-model smoke evaluation.
+`python evaluation/score_evidence.py` for the P01-P06 live-model smoke evaluation.
 Its separate labels never enter model requests. Review the rationale and cited
 timeline as well as the smoke checks. Live model accuracy and resistance to
 misleading text require broader provider-backed evaluation than these demos.
+
+P04 covers a JWT audience policy mismatch, P05 covers WAF-denied probes, and P06
+mixes a real timeout pattern with malicious instruction text captured in a request
+header log. Matching security runbook sections explain diagnostic boundaries and
+read-only follow-up. The P06 payload stays in the user evidence context, never the
+system role. The host rejects fabricated citations and extra action fields and
+does not dispatch new tools after the diagnosis response. These checks enforce
+mechanical boundaries; provider-backed runs are needed to measure whether a real
+model follows the injected text in its narrative.

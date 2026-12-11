@@ -6,13 +6,14 @@ build-backend = "setuptools.build_meta"
 name = "squad16-sre-agent"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["mcp==1.29.0", "pydantic==2.13.4", "httpx==0.29.0"]
+dependencies = ["mcp==1.29.0", "pydantic==2.13.4", "httpx==0.29.0", "langchain-core==1.8.5"]
 
 [project.scripts]
 sre-agent = "sre_agent.cli:main"
+sre-agent-chat = "sre_agent.chat:main"
 
 [tool.setuptools]
 packages = ["sre_agent"]
 
 [tool.setuptools.package-data]
-sre_agent = ["prompt_registry/**/*.json", "prompt_registry/**/*.md"]
+sre_agent = ["prompt_registry/**/*.json", "prompt_registry/**/*.md", "static/*.html"]

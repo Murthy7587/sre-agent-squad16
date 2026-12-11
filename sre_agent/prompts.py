@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import TypeAdapter
 from .contracts import Contract
 
-PROMPT_VERSION = "incident-investigator-v3"
+PROMPT_VERSION = "incident-investigator-v4"
 _REGISTRY_DIR = Path(__file__).parent / "prompt_registry"
 
 
@@ -27,38 +27,46 @@ def application_resource(app, key):
     return _safe_registry_file(application[key]).read_text(encoding="utf-8")
 
 
-def load_system_prompt(app=None, customer_id=None, stage="planning"):
+def system_messages(app=None, customer_id=None, stage="planning", response_schema=None):
+    """Keep host instructions separate from allowlisted domain guidance."""
     manifest_path = _safe_registry_file("manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-
+    if stage not in manifest["stages"]:
+        raise ValueError("unknown prompt stage")
     base = manifest["base"]
-    sections = [
+    sre = [
         _safe_registry_file(base["system"]).read_text(encoding="utf-8").strip(),
         _safe_registry_file(base["rules"]).read_text(encoding="utf-8").strip(),
+        "## Current stage: " + stage + "\n"
+        + _safe_registry_file(manifest["stages"][stage]).read_text(encoding="utf-8").strip(),
     ]
+    if response_schema is not None:
+        sre.append("Response JSON schema (including field limits):\n"
+                   + json.dumps(response_schema, allow_nan=False))
+    messages = [{"role": "system", "content": "\n\n".join(sre)}]
 
+    domain = []
     application = manifest["applications"].get(app)
     if application:
-        sections.append(
+        domain.append(
             _safe_registry_file(application["prompt"]).read_text(encoding="utf-8").strip()
         )
 
     customer = manifest["customers"].get(customer_id) if customer_id else None
     if customer:
-        sections.append(
+        domain.append(
             _safe_registry_file(customer["prompt"]).read_text(encoding="utf-8").strip()
         )
-
-    if stage not in manifest["stages"]:
-        raise ValueError("unknown prompt stage")
-    sections.append(
-        _safe_registry_file(manifest["stages"][stage]).read_text(encoding="utf-8").strip()
-    )
-
-    prompt = "\n\n".join(sections)
-    if len(prompt) > 32000:
+    if domain:
+        messages.append({"role": "system", "content": "\n\n".join(domain)})
+    if sum(len(message["content"]) for message in messages) > 32000:
         raise ValueError("composed system prompt exceeds 32000 characters")
-    return prompt
+    return messages
+
+
+def load_system_prompt(app=None, customer_id=None, stage="planning"):
+    """Combined view retained for prompt inspection and existing integrations."""
+    return "\n\n".join(message["content"] for message in system_messages(app, customer_id, stage))
 
 
 SYSTEM_PROMPT = load_system_prompt("payments")
@@ -90,9 +98,9 @@ def messages(alert, remaining, evidence, runbook_excerpts=(), customer_id=None):
         "observations": [row.model_dump(include={"id", "metric", "value"}) for row in evidence],
         "runbook_excerpts": list(runbook_excerpts),
     }
-    system_prompt = load_system_prompt(alert.app, customer_id)
-    return [{"role": "system", "content": system_prompt},
-            {"role": "user", "content": json.dumps(context, allow_nan=False)}]
+    return system_messages(alert.app, customer_id) + [
+        {"role": "user", "content": json.dumps(context, allow_nan=False)},
+    ]
 
 
 def parse_action(raw, remaining):
@@ -122,15 +130,10 @@ def diagnosis_messages(alert, probes, evidence, gaps, customer_id=None):
         ],
         "evidence_gaps": list(gaps),
     }
-    system_prompt = (
-        load_system_prompt(alert.app, customer_id, stage="threshold_diagnosis")
-        + "\n\nAfter evidence collection, analyze all supplied observations and gaps."
-        "\nReturn exactly one JSON object: "
-        "{\"assessment\":\"<one configured hypothesis or Insufficient discriminating evidence>\","
-        "\"rationale\":\"<brief evidence-based explanation>\"}"
-    )
-    return [
-        {"role": "system", "content": system_prompt},
+    return system_messages(
+        alert.app, customer_id, stage="threshold_diagnosis",
+        response_schema=Diagnosis.model_json_schema(),
+    ) + [
         {"role": "user", "content": json.dumps(context, allow_nan=False)},
     ]
 

@@ -1,7 +1,7 @@
 """Deterministic evidence collection followed by one grounded LLM diagnosis."""
 import json
 
-from .prompts import application_resource, load_system_prompt
+from .prompts import application_resource, system_messages
 from .rag import retrieve_sections
 from .telemetry import TOOLS, ApplicationPack, EvidenceBrief, EvidenceDiagnosis
 from .tracing import RunTrace
@@ -38,7 +38,7 @@ def compact_evidence(records, max_chars=50000):
 
 
 async def investigate_evidence(profile, alert, read, complete, limit=4,
-                               customer_id=None, run_trace=None):
+                               customer_id=None, run_trace=None, question=None):
     if profile.app != alert.app:
         raise ValueError("alert and profile apps differ")
     if not 1 <= limit <= 16:
@@ -90,11 +90,12 @@ async def investigate_evidence(profile, alert, read, complete, limit=4,
         "evidence_gaps": gaps,
         "runbook_excerpts": [section.model_dump() for section in sections],
     }
-    request = [
-        {"role": "system", "content": load_system_prompt(
-            alert.app, customer_id, stage="evidence_diagnosis")
-            + "\n\nResponse JSON schema (including field limits):\n"
-            + json.dumps(EvidenceDiagnosis.model_json_schema())},
+    if question is not None:
+        context["operator_question"] = question
+    request = system_messages(
+        alert.app, customer_id, stage="evidence_diagnosis",
+        response_schema=EvidenceDiagnosis.model_json_schema(),
+    ) + [
         {"role": "user", "content": json.dumps(context, allow_nan=False)},
     ]
     with trace.span("llm.diagnose") as event:
