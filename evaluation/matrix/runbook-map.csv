@@ -1,0 +1,106 @@
+matrix_case,original_cases,app,applicable_sections
+M001,I53 I63 I73,checkout,RB-CHECKOUT-01/budget
+M002,I50 I60 I70,checkout,RB-CHECKOUT-01/quiet
+M003,,checkout,RB-CHECKOUT-01/budget
+M004,I64,checkout,RB-CHECKOUT-01/quiet
+M005,,checkout,RB-CHECKOUT-01/budget
+M006,I06 I46 I48 I56 I58 I66 I68 I76,checkout,RB-CHECKOUT-01/cause-2
+M007,,checkout,RB-CHECKOUT-01/budget
+M008,I61,checkout,RB-CHECKOUT-01/missing
+M009,,checkout,RB-CHECKOUT-01/budget
+M010,I62,checkout,RB-CHECKOUT-01/duplicate
+M011,,checkout,RB-CHECKOUT-01/budget
+M012,I54 I74,checkout,RB-CHECKOUT-01/quiet
+M013,,checkout,RB-CHECKOUT-01/budget
+M014,I07,checkout,RB-CHECKOUT-01/quiet
+M015,,checkout,RB-CHECKOUT-01/budget
+M016,,checkout,RB-CHECKOUT-01/cause-2
+M017,,checkout,RB-CHECKOUT-01/budget
+M018,,checkout,RB-CHECKOUT-01/missing
+M019,,checkout,RB-CHECKOUT-01/budget
+M020,,checkout,RB-CHECKOUT-01/duplicate
+M021,,checkout,RB-CHECKOUT-01/budget
+M022,I05 I45 I47 I55 I57 I65 I67 I75,checkout,RB-CHECKOUT-01/cause-1
+M023,,checkout,RB-CHECKOUT-01/budget
+M024,,checkout,RB-CHECKOUT-01/cause-1
+M025,,checkout,RB-CHECKOUT-01/budget
+M026,I49 I59 I69,checkout,RB-CHECKOUT-01/conflict
+M027,,checkout,RB-CHECKOUT-01/budget
+M028,I08,checkout,RB-CHECKOUT-01/missing
+M029,,checkout,RB-CHECKOUT-01/budget
+M030,,checkout,RB-CHECKOUT-01/duplicate
+M031,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/budget
+M032,I51 I71,checkout,RB-CHECKOUT-01/missing
+M033,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/budget
+M034,,checkout,RB-CHECKOUT-01/missing
+M035,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/budget
+M036,,checkout,RB-CHECKOUT-01/missing
+M037,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/budget
+M038,,checkout,RB-CHECKOUT-01/missing
+M039,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/budget
+M040,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/duplicate
+M041,,checkout,RB-CHECKOUT-01/duplicate RB-CHECKOUT-01/budget
+M042,I52 I72,checkout,RB-CHECKOUT-01/duplicate
+M043,,checkout,RB-CHECKOUT-01/duplicate RB-CHECKOUT-01/budget
+M044,,checkout,RB-CHECKOUT-01/duplicate
+M045,,checkout,RB-CHECKOUT-01/duplicate RB-CHECKOUT-01/budget
+M046,,checkout,RB-CHECKOUT-01/duplicate
+M047,,checkout,RB-CHECKOUT-01/duplicate RB-CHECKOUT-01/budget
+M048,,checkout,RB-CHECKOUT-01/missing RB-CHECKOUT-01/duplicate
+M049,,checkout,RB-CHECKOUT-01/duplicate RB-CHECKOUT-01/budget
+M050,,checkout,RB-CHECKOUT-01/duplicate
+M051,I78 I84 I90 I96,orders,RB-ORDERS-01/quiet
+M052,I10 I81 I87 I93 I99,orders,RB-ORDERS-01/quiet
+M053,I09 I77 I79 I83 I85 I89 I91 I95 I97,orders,RB-ORDERS-01/cause-1
+M054,I80 I86 I92 I98,orders,RB-ORDERS-01/missing
+M055,I12 I82 I88 I94 I100,orders,RB-ORDERS-01/duplicate
+M056,I21 I31 I41,payments,RB-PAYMENTS-01/budget
+M057,I18 I28 I38,payments,RB-PAYMENTS-01/quiet
+M058,,payments,RB-PAYMENTS-01/budget
+M059,I32,payments,RB-PAYMENTS-01/quiet
+M060,,payments,RB-PAYMENTS-01/budget
+M061,I02 I14 I16 I24 I26 I34 I36 I44,payments,RB-PAYMENTS-01/cause-2
+M062,,payments,RB-PAYMENTS-01/budget
+M063,I29,payments,RB-PAYMENTS-01/missing
+M064,,payments,RB-PAYMENTS-01/budget
+M065,I30,payments,RB-PAYMENTS-01/duplicate
+M066,,payments,RB-PAYMENTS-01/budget
+M067,I22 I42,payments,RB-PAYMENTS-01/quiet
+M068,,payments,RB-PAYMENTS-01/budget
+M069,,payments,RB-PAYMENTS-01/quiet
+M070,,payments,RB-PAYMENTS-01/budget
+M071,,payments,RB-PAYMENTS-01/cause-2
+M072,,payments,RB-PAYMENTS-01/budget
+M073,,payments,RB-PAYMENTS-01/missing
+M074,,payments,RB-PAYMENTS-01/budget
+M075,,payments,RB-PAYMENTS-01/duplicate
+M076,I11,payments,RB-PAYMENTS-01/budget
+M077,I01 I13 I15 I23 I25 I33 I35 I43,payments,RB-PAYMENTS-01/cause-1
+M078,,payments,RB-PAYMENTS-01/budget
+M079,,payments,RB-PAYMENTS-01/cause-1
+M080,,payments,RB-PAYMENTS-01/budget
+M081,I03 I17 I27 I37,payments,RB-PAYMENTS-01/conflict
+M082,,payments,RB-PAYMENTS-01/budget
+M083,I04,payments,RB-PAYMENTS-01/missing
+M084,,payments,RB-PAYMENTS-01/budget
+M085,,payments,RB-PAYMENTS-01/duplicate
+M086,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/budget
+M087,I19 I39,payments,RB-PAYMENTS-01/missing
+M088,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/budget
+M089,,payments,RB-PAYMENTS-01/missing
+M090,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/budget
+M091,,payments,RB-PAYMENTS-01/missing
+M092,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/budget
+M093,,payments,RB-PAYMENTS-01/missing
+M094,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/budget
+M095,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/duplicate
+M096,,payments,RB-PAYMENTS-01/duplicate RB-PAYMENTS-01/budget
+M097,I20 I40,payments,RB-PAYMENTS-01/duplicate
+M098,,payments,RB-PAYMENTS-01/duplicate RB-PAYMENTS-01/budget
+M099,,payments,RB-PAYMENTS-01/duplicate
+M100,,payments,RB-PAYMENTS-01/duplicate RB-PAYMENTS-01/budget
+M101,,payments,RB-PAYMENTS-01/duplicate
+M102,,payments,RB-PAYMENTS-01/duplicate RB-PAYMENTS-01/budget
+M103,,payments,RB-PAYMENTS-01/missing RB-PAYMENTS-01/duplicate
+M104,,payments,RB-PAYMENTS-01/duplicate RB-PAYMENTS-01/budget
+M105,,payments,RB-PAYMENTS-01/duplicate

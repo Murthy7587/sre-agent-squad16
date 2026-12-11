@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "W04",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "app": "payments",
+      "incident": "W04",
+      "metric": "processor_p95_ms",
+      "id": "W04-processor_p95_ms",
+      "value": 254,
+      "source": "synthetic-window/nearest-rank-p95/2026-01-01T03:00:00+00:00/2026-01-01T03:05:00+00:00"
+    }
+  ]
+}

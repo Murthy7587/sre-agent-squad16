@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "payments",
+    "incident": "W05",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "app": "payments",
+      "incident": "W05",
+      "metric": "gateway_queue_depth",
+      "id": "W05-gateway_queue_depth",
+      "value": 139,
+      "source": "synthetic-window/last-gauge/2026-01-01T04:00:00+00:00/2026-01-01T04:05:00+00:00"
+    },
+    {
+      "app": "payments",
+      "incident": "W05",
+      "metric": "processor_p95_ms",
+      "id": "W05-processor_p95_ms",
+      "value": 254,
+      "source": "synthetic-window/nearest-rank-p95/2026-01-01T04:00:00+00:00/2026-01-01T04:05:00+00:00"
+    }
+  ]
+}

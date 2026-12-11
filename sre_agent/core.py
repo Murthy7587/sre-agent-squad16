@@ -56,9 +56,34 @@ async def investigate(profile, alert, read, limit=4, lookup=retrieve, memory=Non
         if elevated:
             matches.append((probe, row))
     supported = len(matches) == 1 and not gaps
+    proposed_assessment = (
+        matches[0][0].hypothesis
+        if supported
+        else "Insufficient discriminating evidence"
+    )
+    if hasattr(planner, "diagnose"):
+        try:
+            diagnosis = await planner.diagnose(
+                alert,
+                tuple(probes),
+                tuple(memory.recall()),
+                tuple(gaps),
+            )
+            if diagnosis.assessment != proposed_assessment:
+                supported = False
+                proposed_assessment = "Insufficient discriminating evidence"
+                if "LLM assessment differed from host evidence conclusion" not in gaps:
+                    gaps.append("LLM assessment differed from host evidence conclusion")
+            else:
+                trace.append(f"LLM rationale: {diagnosis.rationale}")
+        except (ValueError, KeyError, IndexError, TypeError, TimeoutError):
+            supported = False
+            proposed_assessment = "Insufficient discriminating evidence"
+            if "LLM diagnosis unavailable or invalid" not in gaps:
+                gaps.append("LLM diagnosis unavailable or invalid")
     if not supported and not gaps:
         gaps.append("no unique hypothesis supported")
     return IncidentBrief(alert=alert, status="supported" if supported else "inconclusive",
-                         assessment=matches[0][0].hypothesis if supported else "Insufficient discriminating evidence",
+                         assessment=proposed_assessment if supported else "Insufficient discriminating evidence",
                          citations=[r.id for r in memory.recall()] if supported else [],
                          evidence=memory.recall(), calls=calls, gaps=gaps, trace=trace)

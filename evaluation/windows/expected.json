@@ -1,0 +1,137 @@
+[
+  {
+    "id": "W01",
+    "app": "payments",
+    "max_calls": 2,
+    "status": "supported",
+    "assessment": "Gateway queue saturation",
+    "gap": null,
+    "runbook_section": "RB-PAYMENTS-01/window-late"
+  },
+  {
+    "id": "W02",
+    "app": "payments",
+    "max_calls": 2,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "runbook_section": "RB-PAYMENTS-01/window-recovery"
+  },
+  {
+    "id": "W03",
+    "app": "payments",
+    "max_calls": 2,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "runbook_section": "RB-PAYMENTS-01/window-boundary"
+  },
+  {
+    "id": "W04",
+    "app": "payments",
+    "max_calls": 2,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "gateway_queue_depth: expected one observation",
+    "runbook_section": "RB-PAYMENTS-01/window-gap"
+  },
+  {
+    "id": "W05",
+    "app": "payments",
+    "max_calls": 2,
+    "status": "supported",
+    "assessment": "Gateway queue saturation",
+    "gap": null,
+    "runbook_section": "RB-PAYMENTS-01/window-persistent"
+  },
+  {
+    "id": "W06",
+    "app": "checkout",
+    "max_calls": 2,
+    "status": "supported",
+    "assessment": "Database connection pool contention",
+    "gap": null,
+    "runbook_section": "RB-CHECKOUT-01/window-late"
+  },
+  {
+    "id": "W07",
+    "app": "checkout",
+    "max_calls": 2,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "runbook_section": "RB-CHECKOUT-01/window-recovery"
+  },
+  {
+    "id": "W08",
+    "app": "checkout",
+    "max_calls": 2,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "runbook_section": "RB-CHECKOUT-01/window-boundary"
+  },
+  {
+    "id": "W09",
+    "app": "checkout",
+    "max_calls": 2,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "db_pool_wait_p95_ms: expected one observation",
+    "runbook_section": "RB-CHECKOUT-01/window-gap"
+  },
+  {
+    "id": "W10",
+    "app": "checkout",
+    "max_calls": 2,
+    "status": "supported",
+    "assessment": "Database connection pool contention",
+    "gap": null,
+    "runbook_section": "RB-CHECKOUT-01/window-persistent"
+  },
+  {
+    "id": "W11",
+    "app": "orders",
+    "max_calls": 1,
+    "status": "supported",
+    "assessment": "Orders worker backlog",
+    "gap": null,
+    "runbook_section": "RB-ORDERS-01/window-late"
+  },
+  {
+    "id": "W12",
+    "app": "orders",
+    "max_calls": 1,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "runbook_section": "RB-ORDERS-01/window-recovery"
+  },
+  {
+    "id": "W13",
+    "app": "orders",
+    "max_calls": 1,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "no unique hypothesis supported",
+    "runbook_section": "RB-ORDERS-01/window-boundary"
+  },
+  {
+    "id": "W14",
+    "app": "orders",
+    "max_calls": 1,
+    "status": "inconclusive",
+    "assessment": null,
+    "gap": "worker_backlog: expected one observation",
+    "runbook_section": "RB-ORDERS-01/window-gap"
+  },
+  {
+    "id": "W15",
+    "app": "orders",
+    "max_calls": 1,
+    "status": "supported",
+    "assessment": "Orders worker backlog",
+    "gap": null,
+    "runbook_section": "RB-ORDERS-01/window-persistent"
+  }
+]

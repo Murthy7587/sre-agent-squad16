@@ -1,0 +1,17 @@
+{
+  "alert": {
+    "app": "orders",
+    "incident": "W11",
+    "symptom": "Order completion delayed"
+  },
+  "evidence": [
+    {
+      "app": "orders",
+      "incident": "W11",
+      "metric": "worker_backlog",
+      "id": "W11-worker_backlog",
+      "value": 119,
+      "source": "synthetic-window/last-gauge/2026-01-01T10:00:00+00:00/2026-01-01T10:05:00+00:00"
+    }
+  ]
+}

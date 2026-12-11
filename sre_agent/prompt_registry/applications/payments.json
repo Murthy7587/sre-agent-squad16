@@ -1,0 +1,9 @@
+{
+  "app": "payments",
+  "services": ["payments-api", "payment-gateway", "processor-adapter", "payment-processor"],
+  "dependencies": {
+    "payments-api": ["payment-gateway"],
+    "payment-gateway": ["processor-adapter"],
+    "processor-adapter": ["payment-processor"]
+  }
+}

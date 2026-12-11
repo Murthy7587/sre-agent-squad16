@@ -1,0 +1,25 @@
+{
+  "alert": {
+    "app": "checkout",
+    "incident": "W07",
+    "symptom": "Request deadline exceeded"
+  },
+  "evidence": [
+    {
+      "app": "checkout",
+      "incident": "W07",
+      "metric": "db_pool_wait_p95_ms",
+      "id": "W07-db_pool_wait_p95_ms",
+      "value": 70,
+      "source": "synthetic-window/nearest-rank-p95/2026-01-01T06:00:00+00:00/2026-01-01T06:05:00+00:00"
+    },
+    {
+      "app": "checkout",
+      "incident": "W07",
+      "metric": "inventory_p95_ms",
+      "id": "W07-inventory_p95_ms",
+      "value": 270,
+      "source": "synthetic-window/nearest-rank-p95/2026-01-01T06:00:00+00:00/2026-01-01T06:05:00+00:00"
+    }
+  ]
+}
