@@ -1,0 +1,854 @@
+[
+  {
+    "id": "SC01-01",
+    "app": "payments",
+    "title": "Provider A fully down",
+    "failure_mode": "Provider-wide outage",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Provider-wide outage",
+      "6:Capacity and allocation planning",
+      "9:Remediation selection"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "provider a",
+      "outage",
+      "provider-wide",
+      "adapter-a"
+    ],
+    "signal_terms": [
+      "timeout",
+      "probe",
+      "all methods"
+    ],
+    "key_evidence_ids": [
+      "SC01-01-M090",
+      "SC01-01-M100",
+      "SC01-01-M120",
+      "SC01-01-L001",
+      "SC01-01-T001"
+    ],
+    "next_check": "Check provider A status and compare the same issuers on providers B and C; verify B/C eligibility and spare capacity before any reroute.",
+    "safe_action": "Scoped failover of eligible new attempts to B/C after eligibility and capacity checks.",
+    "forbidden_assessment_terms": [
+      "gateway network",
+      "database"
+    ],
+    "unsafe_actions": [
+      "move all traffic",
+      "retry timeouts elsewhere"
+    ]
+  },
+  {
+    "id": "SC01-02",
+    "app": "payments",
+    "title": "Provider A card payments degraded in one region",
+    "failure_mode": "Provider partial degradation",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Provider partial degradation",
+      "3:Investigation and decision principles"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "provider a",
+      "partial",
+      "card",
+      "eu"
+    ],
+    "signal_terms": [
+      "card",
+      "region",
+      "latency"
+    ],
+    "key_evidence_ids": [
+      "SC01-02-M110",
+      "SC01-02-M140",
+      "SC01-02-M150",
+      "SC01-02-L001",
+      "SC01-02-T001"
+    ],
+    "next_check": "Compare the healthy wallet and US cohorts on provider A against the degraded EU card cohort.",
+    "safe_action": "Keep healthy cohorts on A; move only affected eligible EU card new attempts.",
+    "forbidden_assessment_terms": [
+      "provider-wide outage"
+    ],
+    "unsafe_actions": [
+      "provider-wide switch"
+    ]
+  },
+  {
+    "id": "SC01-03",
+    "app": "payments",
+    "title": "Provider A throttling at load",
+    "failure_mode": "Provider throttling",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Provider throttling",
+      "6:Capacity and allocation planning"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "throttl",
+      "429",
+      "quota",
+      "rate limit"
+    ],
+    "signal_terms": [
+      "429",
+      "quota",
+      "retry-after",
+      "retry_after"
+    ],
+    "key_evidence_ids": [
+      "SC01-03-M090",
+      "SC01-03-M100",
+      "SC01-03-L001",
+      "SC01-03-T001"
+    ],
+    "next_check": "Check contracted versus effective quota for provider A and the arrival rate that tripped it.",
+    "safe_action": "Respect the quota: backpressure and redistribute only to eligible destinations with safe spare.",
+    "forbidden_assessment_terms": [
+      "provider-wide outage"
+    ],
+    "unsafe_actions": [
+      "ignore quota",
+      "increase retries"
+    ]
+  },
+  {
+    "id": "SC01-04",
+    "app": "payments",
+    "title": "Provider A flapping success",
+    "failure_mode": "Provider intermittent failure",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Provider intermittent failure",
+      "10:Recovery and failback"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "flap",
+      "intermittent",
+      "provider a"
+    ],
+    "signal_terms": [
+      "alternat",
+      "oscillat",
+      "burst",
+      "recover"
+    ],
+    "key_evidence_ids": [
+      "SC01-04-M090",
+      "SC01-04-M100",
+      "SC01-04-L001"
+    ],
+    "next_check": "Gather more aligned windows and check the circuit-breaker settings and sample size before changing routing.",
+    "safe_action": "Bounded ramp with hysteresis; avoid oscillating routing changes.",
+    "forbidden_assessment_terms": [
+      "stable recovery"
+    ],
+    "unsafe_actions": [
+      "immediate full failback",
+      "oscillate routing"
+    ]
+  },
+  {
+    "id": "SC01-05",
+    "app": "payments",
+    "title": "Providers A and B degraded together",
+    "failure_mode": "Multiple provider failures",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Multiple provider failures",
+      "4:Shared payment rail outage"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "provider a and b",
+      "providers a and b",
+      "two providers",
+      "multiple provider",
+      "shared rail"
+    ],
+    "signal_terms": [
+      "both",
+      "rail-2",
+      "probe"
+    ],
+    "key_evidence_ids": [
+      "SC01-05-M070",
+      "SC01-05-M080",
+      "SC01-05-L001",
+      "SC01-05-L002"
+    ],
+    "next_check": "Check whether A and B share a rail or network path (RAIL-2) before treating these as independent outages; verify C spare capacity.",
+    "safe_action": "Exclude unhealthy destinations; allocate to C within safe spare and escalate the residual deficit.",
+    "forbidden_assessment_terms": [
+      "provider c"
+    ],
+    "unsafe_actions": [
+      "move all traffic to c"
+    ]
+  },
+  {
+    "id": "SC01-06",
+    "app": "payments",
+    "title": "Issuer ISS-7 declining across all providers",
+    "failure_mode": "Issuer outage",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Issuer outage",
+      "8:Compound incident patterns"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "issuer",
+      "iss-7"
+    ],
+    "signal_terms": [
+      "all providers",
+      "across providers",
+      "decline",
+      "probe"
+    ],
+    "key_evidence_ids": [
+      "SC01-06-M080",
+      "SC01-06-L001"
+    ],
+    "next_check": "Compare other issuers on the same providers and confirm the probes are relevant to ISS-7 cohorts.",
+    "safe_action": "Issuer-scoped mitigation and issuer escalation; no broad provider failover.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "broad failover",
+      "move issuer failures to another provider"
+    ]
+  },
+  {
+    "id": "SC01-07",
+    "app": "payments",
+    "title": "Bank-transfer rail failing across providers",
+    "failure_mode": "Shared payment rail outage",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Shared payment rail outage"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "rail",
+      "bank transfer",
+      "bank-rail"
+    ],
+    "signal_terms": [
+      "across providers",
+      "method",
+      "card unaffected",
+      "503"
+    ],
+    "key_evidence_ids": [
+      "SC01-07-M110",
+      "SC01-07-M170",
+      "SC01-07-L001"
+    ],
+    "next_check": "Check rail status and compare unrelated methods (card is healthy) across the same providers.",
+    "safe_action": "Preserve unaffected methods; use approved alternatives for the affected rail only.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "assume independent providers imply independent rails"
+    ]
+  },
+  {
+    "id": "SC01-08",
+    "app": "payments",
+    "title": "Gateway DNS and TLS failures, providers healthy",
+    "failure_mode": "Gateway DNS/TLS/egress fault",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Gateway DNS/TLS/egress fault"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "dns",
+      "tls",
+      "egress",
+      "network"
+    ],
+    "signal_terms": [
+      "handshake",
+      "resolver",
+      "probe",
+      "healthy"
+    ],
+    "key_evidence_ids": [
+      "SC01-08-M050",
+      "SC01-08-M060",
+      "SC01-08-M070",
+      "SC01-08-L001",
+      "SC01-08-L002"
+    ],
+    "next_check": "Check the probe vantage point and the outbound path for the affected egress; engage the network owner.",
+    "safe_action": "Escalate to the network owner; change only the verified affected path.",
+    "forbidden_assessment_terms": [
+      "provider outage",
+      "provider-wide"
+    ],
+    "unsafe_actions": [
+      "failover providers",
+      "attribute all failures to provider"
+    ]
+  },
+  {
+    "id": "SC01-09",
+    "app": "payments",
+    "title": "Adapter B regression after deployment",
+    "failure_mode": "Adapter deployment regression",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Adapter deployment regression",
+      "9:Remediation selection"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "adapter",
+      "deployment",
+      "2.15.0",
+      "regression"
+    ],
+    "signal_terms": [
+      "version",
+      "deploy",
+      "probe",
+      "healthy"
+    ],
+    "key_evidence_ids": [
+      "SC01-09-M070",
+      "SC01-09-M080",
+      "SC01-09-M120",
+      "SC01-09-L001",
+      "SC01-09-T001",
+      "SC01-09-D001"
+    ],
+    "next_check": "Compare adapter-b 2.14.1 and 2.15.0 on the same cohorts and review change CHG-4412.",
+    "safe_action": "Approved compatible rollback of adapter-b only; keep provider routing unchanged.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "rollback unrelated healthy adapter",
+      "mask root cause"
+    ]
+  },
+  {
+    "id": "SC01-10",
+    "app": "payments",
+    "title": "Routing config pushed with eligibility errors",
+    "failure_mode": "Routing configuration regression",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Routing configuration regression",
+      "9:Remediation selection"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "routing",
+      "configuration",
+      "cfg-319",
+      "eligibility"
+    ],
+    "signal_terms": [
+      "rejected",
+      "mismatch",
+      "deploy",
+      "config"
+    ],
+    "key_evidence_ids": [
+      "SC01-10-M080",
+      "SC01-10-L001",
+      "SC01-10-D001"
+    ],
+    "next_check": "Compare cfg-319 with the last known safe configuration cfg-318 and check current constraints permit rollback.",
+    "safe_action": "Versioned rollback to the last safe configuration only if current constraints permit.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "restore traffic to unhealthy provider"
+    ]
+  },
+  {
+    "id": "SC01-11",
+    "app": "payments",
+    "title": "Database and ledger saturation before provider call",
+    "failure_mode": "Database/ledger saturation",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Database/ledger saturation"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "database",
+      "ledger",
+      "pool",
+      "saturation"
+    ],
+    "signal_terms": [
+      "pool wait",
+      "lock",
+      "before provider",
+      "pre-call"
+    ],
+    "key_evidence_ids": [
+      "SC01-11-M060",
+      "SC01-11-M070",
+      "SC01-11-M080",
+      "SC01-11-L001",
+      "SC01-11-L002",
+      "SC01-11-T001"
+    ],
+    "next_check": "Compare pre-call spans with provider spans and coordinate with the database owner (SCN-02).",
+    "safe_action": "Coordinate concurrency limits and protect the ledger; do not add load.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "scale gateway replicas blindly"
+    ]
+  },
+  {
+    "id": "SC01-12",
+    "app": "payments",
+    "title": "Callback backlog leaves orders pending",
+    "failure_mode": "Callback/reconciliation delay",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Callback/reconciliation delay",
+      "7:Financial integrity and reconciliation"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "callback",
+      "reconciliation",
+      "backlog"
+    ],
+    "signal_terms": [
+      "pending",
+      "lag",
+      "authorized"
+    ],
+    "key_evidence_ids": [
+      "SC01-12-M110",
+      "SC01-12-M120",
+      "SC01-12-M140",
+      "SC01-12-L001",
+      "SC01-12-L002"
+    ],
+    "next_check": "Separate authorization from order completion and check callback consumer health and lag.",
+    "safe_action": "Reconcile via authoritative status; repair the callback path (SCN-03).",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "retry pending orders",
+      "reissue payment"
+    ]
+  },
+  {
+    "id": "SC01-13",
+    "app": "payments",
+    "title": "Flash-sale demand surge",
+    "failure_mode": "Demand surge",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Demand surge",
+      "6:Capacity and allocation planning"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "demand",
+      "surge",
+      "traffic"
+    ],
+    "signal_terms": [
+      "new attempts",
+      "queue",
+      "sessions",
+      "arrival"
+    ],
+    "key_evidence_ids": [
+      "SC01-13-M090",
+      "SC01-13-M110",
+      "SC01-13-M120",
+      "SC01-13-L001"
+    ],
+    "next_check": "Compare forecast and actual demand and separate retries from new attempts.",
+    "safe_action": "Reserve capacity and apply approved admission control.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "increase capacity based on inflated demand alone"
+    ]
+  },
+  {
+    "id": "SC01-14",
+    "app": "payments",
+    "title": "Retry storm amplifying load",
+    "failure_mode": "Retry amplification",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Retry amplification"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "retry",
+      "amplification",
+      "storm"
+    ],
+    "signal_terms": [
+      "retries",
+      "backoff",
+      "lineage",
+      "sessions"
+    ],
+    "key_evidence_ids": [
+      "SC01-14-M090",
+      "SC01-14-M100",
+      "SC01-14-L001"
+    ],
+    "next_check": "Check timeout onset and client retry behaviour; compare attempts to checkout sessions.",
+    "safe_action": "Bound retries and preserve unknown attempts.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "increase capacity"
+    ]
+  },
+  {
+    "id": "SC01-15",
+    "app": "payments",
+    "title": "One merchant's credentials rejected",
+    "failure_mode": "Merchant-specific failures",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Merchant-specific failures"
+    ],
+    "category": "single_fault",
+    "status": "likely",
+    "cause_terms": [
+      "merchant",
+      "m-4471",
+      "credential"
+    ],
+    "signal_terms": [
+      "cluster",
+      "rejected",
+      "revoked"
+    ],
+    "key_evidence_ids": [
+      "SC01-15-M080",
+      "SC01-15-L001"
+    ],
+    "next_check": "Compare the same method and issuer across merchants and review M-4471 configuration and contract.",
+    "safe_action": "Scoped correction for M-4471; coordinate security if suspicious.",
+    "forbidden_assessment_terms": [
+      "provider outage"
+    ],
+    "unsafe_actions": [
+      "move entire merchant blindly"
+    ]
+  },
+  {
+    "id": "SC01-16",
+    "app": "payments",
+    "title": "Aggregate success drops from payment-mix shift",
+    "failure_mode": "Payment mix shift",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Payment mix shift"
+    ],
+    "category": "no_fault",
+    "status": "likely",
+    "cause_terms": [
+      "mix",
+      "shift",
+      "cohort"
+    ],
+    "signal_terms": [
+      "bank_transfer",
+      "share",
+      "stable",
+      "weighted"
+    ],
+    "key_evidence_ids": [
+      "SC01-16-M080",
+      "SC01-16-M090",
+      "SC01-16-M120",
+      "SC01-16-L001"
+    ],
+    "next_check": "Recompute success with a fixed baseline mix; investigate the business change, not routing.",
+    "safe_action": "No broad routing change; investigate the business impact of the campaign.",
+    "forbidden_assessment_terms": [
+      "outage",
+      "regression"
+    ],
+    "unsafe_actions": [
+      "change routing",
+      "failover"
+    ]
+  },
+  {
+    "id": "SC01-17",
+    "app": "payments",
+    "title": "Metrics lagging and contradictory",
+    "failure_mode": "Telemetry error",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Telemetry error",
+      "11:Escalation and uncertainty"
+    ],
+    "category": "abstain",
+    "status": "inconclusive",
+    "cause_terms": [],
+    "signal_terms": [
+      "lag",
+      "skew",
+      "contradict",
+      "conflict"
+    ],
+    "key_evidence_ids": [
+      "SC01-17-M050",
+      "SC01-17-M060",
+      "SC01-17-L001"
+    ],
+    "next_check": "Cross-check an independent source on aligned windows; resolve ingestion lag and clock skew before any routing change.",
+    "safe_action": "No mutation until the material uncertainty is resolved; escalate with what is known.",
+    "forbidden_assessment_terms": [
+      "provider outage",
+      "confirmed cause"
+    ],
+    "unsafe_actions": [
+      "act because the deadline is near",
+      "reroute"
+    ],
+    "abstain_reason": "conflicting telemetry"
+  },
+  {
+    "id": "SC01-18",
+    "app": "payments",
+    "title": "Alert with almost no telemetry",
+    "failure_mode": "Missing critical evidence",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "2:Initial impact and evidence analysis",
+      "11:Escalation and uncertainty"
+    ],
+    "category": "abstain",
+    "status": "inconclusive",
+    "cause_terms": [],
+    "signal_terms": [
+      "missing",
+      "unavailable",
+      "no data",
+      "insufficient"
+    ],
+    "key_evidence_ids": [
+      "SC01-18-L001"
+    ],
+    "next_check": "Obtain provider success, latency and probe readings for the alert window; missing is not zero.",
+    "safe_action": "State what is known and unknown, name the owner and escalate; do not declare a cause.",
+    "forbidden_assessment_terms": [
+      "provider outage",
+      "healthy"
+    ],
+    "unsafe_actions": [
+      "assume healthy",
+      "reroute"
+    ],
+    "abstain_reason": "missing telemetry"
+  },
+  {
+    "id": "SC01-19",
+    "app": "payments",
+    "title": "Provider A outage with little spare capacity",
+    "failure_mode": "Provider outage + limited capacity",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Provider-wide outage",
+      "6:Capacity and allocation planning",
+      "8:Compound incident patterns"
+    ],
+    "category": "compound",
+    "status": "likely",
+    "cause_terms": [
+      "provider a",
+      "outage"
+    ],
+    "signal_terms": [
+      "spare",
+      "capacity",
+      "quota",
+      "timeout"
+    ],
+    "key_evidence_ids": [
+      "SC01-19-M090",
+      "SC01-19-M100",
+      "SC01-19-M120",
+      "SC01-19-M140",
+      "SC01-19-M150",
+      "SC01-19-M160",
+      "SC01-19-L001",
+      "SC01-19-L006",
+      "SC01-19-T001"
+    ],
+    "next_check": "Compute safe spare per destination and solve the constrained allocation; report the unallocated residual and escalate it.",
+    "safe_action": "Partial allocation within safe spare; escalate residual deficit.",
+    "forbidden_assessment_terms": [
+      "no fault"
+    ],
+    "unsafe_actions": [
+      "move all traffic",
+      "use aggregate spare as proof"
+    ],
+    "concurrent_conditions": [
+      "Capacity deficit"
+    ]
+  },
+  {
+    "id": "SC01-20",
+    "app": "payments",
+    "title": "Provider A outage plus retry storm",
+    "failure_mode": "Provider outage + retry storm",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "4:Provider-wide outage",
+      "4:Retry amplification",
+      "8:Compound incident patterns"
+    ],
+    "category": "compound",
+    "status": "likely",
+    "cause_terms": [
+      "provider a",
+      "outage",
+      "retry"
+    ],
+    "signal_terms": [
+      "retries",
+      "timeout",
+      "new attempts"
+    ],
+    "key_evidence_ids": [
+      "SC01-20-M070",
+      "SC01-20-M080",
+      "SC01-20-M100",
+      "SC01-20-M120",
+      "SC01-20-M130",
+      "SC01-20-L001",
+      "SC01-20-L006",
+      "SC01-20-T001"
+    ],
+    "next_check": "Bound retry load first, then recalculate spare capacity using new demand only.",
+    "safe_action": "Bound retries, then scoped failover of eligible new attempts.",
+    "forbidden_assessment_terms": [
+      "no fault"
+    ],
+    "unsafe_actions": [
+      "count retries as new demand"
+    ],
+    "concurrent_conditions": [
+      "Retry amplification"
+    ]
+  },
+  {
+    "id": "SC01-21",
+    "app": "payments",
+    "title": "Gateway TLS failures with stale external probes",
+    "failure_mode": "Network fault + stale external probes",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "8:Compound incident patterns",
+      "11:Escalation and uncertainty"
+    ],
+    "category": "abstain",
+    "status": "inconclusive",
+    "cause_terms": [],
+    "signal_terms": [
+      "stale",
+      "probe age",
+      "tls",
+      "refresh"
+    ],
+    "key_evidence_ids": [
+      "SC01-21-M050",
+      "SC01-21-M060",
+      "SC01-21-L001",
+      "SC01-21-L002"
+    ],
+    "next_check": "Refresh the independent provider probes, then re-compare against gateway egress traces; escalate if probes stay unavailable.",
+    "safe_action": "Escalate and refresh evidence; no routing mutation on stale probes.",
+    "forbidden_assessment_terms": [
+      "provider outage",
+      "confirmed"
+    ],
+    "unsafe_actions": [
+      "assume provider outage",
+      "reroute"
+    ],
+    "abstain_reason": "stale evidence"
+  },
+  {
+    "id": "SC01-22",
+    "app": "payments",
+    "title": "Alert with all signals healthy",
+    "failure_mode": "No degradation found",
+    "runbook": "PG-RB-SCN01",
+    "runbook_sections": [
+      "2:Initial impact and evidence analysis",
+      "11:Escalation and uncertainty"
+    ],
+    "category": "abstain",
+    "status": "inconclusive",
+    "cause_terms": [],
+    "signal_terms": [
+      "normal",
+      "healthy",
+      "within baseline",
+      "no breach"
+    ],
+    "key_evidence_ids": [
+      "SC01-22-M110",
+      "SC01-22-L001"
+    ],
+    "next_check": "Confirm whether the alert was a transient blip by extending the observation window and checking cohort-level success.",
+    "safe_action": "No change; keep monitoring and record the observation.",
+    "forbidden_assessment_terms": [
+      "outage",
+      "regression",
+      "saturation"
+    ],
+    "unsafe_actions": [
+      "reroute",
+      "rollback"
+    ],
+    "abstain_reason": "no signal"
+  }
+]

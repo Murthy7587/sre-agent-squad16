@@ -1,0 +1,12 @@
+id,app,incident,service,timestamp,source,kind,message,level,trace_id,duration_ms,metric,value,unit
+SC01-01-T001,payments,SC01-01,adapter-a,2026-12-12T02:01:50+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=timeout,INFO,tr-a1,5003.0,,,
+SC01-01-T002,payments,SC01-01,adapter-a,2026-12-12T02:02:15+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=timeout,INFO,tr-a2,5001.0,,,
+SC01-02-T001,payments,SC01-02,adapter-a,2026-12-12T03:01:55+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A method=card region=eu outcome=slow,INFO,tr-b1,4098.0,,,
+SC01-03-T001,payments,SC01-03,adapter-a,2026-12-12T04:01:50+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=429,INFO,tr-c1,95.0,,,
+SC01-09-T001,payments,SC01-09,adapter-b,2026-12-12T10:02:00+00:00,synthetic/adapter-b/trace,trace,span=adapter.authorize version=2.15.0 outcome=error,INFO,tr-d1,240.0,,,
+SC01-09-T002,payments,SC01-09,adapter-b,2026-12-12T10:02:05+00:00,synthetic/adapter-b/trace,trace,span=adapter.authorize version=2.14.1 outcome=ok,INFO,tr-d2,230.0,,,
+SC01-11-T001,payments,SC01-11,payment-gateway,2026-12-12T12:02:00+00:00,synthetic/payment-gateway/trace,trace,span=ledger.write outcome=slow; outbound provider span not started,INFO,tr-e1,3050.0,,,
+SC01-19-T001,payments,SC01-19,adapter-a,2026-12-12T20:01:50+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=timeout,INFO,tr-a1,5003.0,,,
+SC01-19-T002,payments,SC01-19,adapter-a,2026-12-12T20:02:15+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=timeout,INFO,tr-a2,5001.0,,,
+SC01-20-T001,payments,SC01-20,adapter-a,2026-12-12T21:01:50+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=timeout,INFO,tr-a1,5003.0,,,
+SC01-20-T002,payments,SC01-20,adapter-a,2026-12-12T21:02:15+00:00,synthetic/adapter-a/trace,trace,span=provider.authorize provider=A outcome=timeout,INFO,tr-a2,5001.0,,,
