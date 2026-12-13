@@ -6,10 +6,13 @@ import json
 import logging
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from pydantic import ValidationError
 
-from .chat_service import ChatError, ChatRequest, IncidentChat
+from .chat_service import ApprovalRequest, ChatError, ChatRequest, IncidentChat
+from .errors import exception_summary
+from .icm import get_icm, load_icms
 
 
 LOG = logging.getLogger(__name__)
@@ -33,20 +36,42 @@ class ChatHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Connection", "close")
         self.end_headers()
+        self.close_connection = True
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == "/":
+        parsed = urlsplit(self.path)
+        if parsed.path == "/":
             body = (Path(__file__).parent / "static" / "chat.html").read_bytes()
             self.send_body(200, body, "text/html; charset=utf-8")
-        elif self.path == "/api/incidents":
+        elif parsed.path == "/api/incidents":
             self.send_body(200, self.server.chat.catalog())
+        elif parsed.path == "/api/icms":
+            try:
+                self.send_body(200, load_icms())
+            except (OSError, ValueError) as exc:
+                self.send_body(500, {"error": exception_summary(exc)})
+        elif parsed.path.startswith("/api/icms/"):
+            try:
+                self.send_body(200, get_icm(parsed.path.rsplit("/", 1)[-1].upper()))
+            except KeyError:
+                self.send_body(404, {"error": "ICM not found."})
+        elif parsed.path == "/api/workflow/state":
+            session_id = parse_qs(parsed.query).get("session_id", [""])[0]
+            if not session_id:
+                self.send_body(400, {"error": "session_id is required."})
+                return
+            try:
+                self.send_body(200, self.server.chat.workflow_state(session_id))
+            except ChatError as exc:
+                self.send_body(exc.status, {"error": str(exc)})
         else:
             self.send_body(404, {"error": "Not found."})
 
     def do_POST(self):
-        if self.path != "/api/chat":
+        if self.path not in {"/api/chat", "/api/workflow/start", "/api/workflow/approval"}:
             self.send_body(404, {"error": "Not found."})
             return
         origin = self.headers.get("Origin")
@@ -60,20 +85,30 @@ class ChatHandler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= MAX_BODY:
                 raise ChatError("Request body must be between 1 and 8192 bytes.", 413)
-            request = ChatRequest.model_validate_json(self.rfile.read(length))
+            body = self.rfile.read(length)
+            request = (
+                ApprovalRequest.model_validate_json(body)
+                if self.path == "/api/workflow/approval"
+                else ChatRequest.model_validate_json(body)
+            )
         except ChatError as exc:
             self.send_body(exc.status, {"error": str(exc)})
             return
         except (ValueError, ValidationError):
-            self.send_body(400, {"error": "Invalid request. Supply an incident_id and a nonempty message (up to 2000 characters)."})
+            self.send_body(400, {"error": "Invalid workflow request body."})
             return
         try:
-            result = asyncio.run(self.server.chat.reply(request))
+            if self.path == "/api/workflow/start":
+                result = self.server.chat.start_workflow(request)
+            elif self.path == "/api/workflow/approval":
+                result = self.server.chat.decide_approval(request)
+            else:
+                result = asyncio.run(self.server.chat.reply(request))
         except ChatError as exc:
             self.send_body(exc.status, {"error": str(exc)})
         except Exception as exc:
-            LOG.exception("Incident chat failed for %s", request.incident_id)
-            self.send_body(502, {"error": f"Investigation failed ({type(exc).__name__}). Check provider settings and the server terminal for details."})
+            LOG.exception("Incident chat failed")
+            self.send_body(502, {"error": "Investigation failed: " + exception_summary(exc)})
         else:
             self.send_body(200, result)
 

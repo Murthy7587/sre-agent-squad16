@@ -3,95 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payments SRE | Incident chat</title>
+<title>SRE agent replay</title>
 <style>
-:root{color-scheme:dark;font:15px/1.6 system-ui,sans-serif;background:#0b1220;color:#e5edf8}*{box-sizing:border-box}body{margin:0}header{padding:24px 5vw;border-bottom:1px solid #293549;background:#101b2e}h1{margin:0;font-size:25px}p{margin:6px 0 16px}.muted{color:#a7b5ca;font-size:13px}.badge{color:#85e6c1;font-size:12px;letter-spacing:1px}main{max-width:1280px;margin:26px auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;padding:0 20px}.panel{background:#121e31;border:1px solid #293549;border-radius:12px;padding:20px}label{display:block;font-weight:600;margin-bottom:8px}input,textarea,button{font:inherit;border:1px solid #3b4e69;border-radius:7px;padding:10px;color:inherit;background:#0b1424}input,textarea{width:100%}input:focus,textarea:focus,button:focus{outline:2px solid #6aaaff;outline-offset:2px}button{cursor:pointer}button.primary{background:#2461c4;border-color:#4785e7;font-weight:600}button:disabled,input:disabled,textarea:disabled{opacity:.55;cursor:wait}.row{display:flex;gap:8px;margin:12px 0}.row button{flex:1}.examples{display:flex;flex-direction:column;gap:8px}.examples button{text-align:left;font-size:13px}.chat{padding:0;overflow:hidden}.chat-head{padding:16px 22px;border-bottom:1px solid #293549}.chat-head strong{display:block}#messages{height:56vh;min-height:320px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:18px}.message{border:1px solid #33425a;border-radius:10px;padding:16px;background:#17263d;overflow-wrap:anywhere}.message.user{background:#163258;margin-left:12%}.message.error{border-color:#b15c66;background:#371f2b}.author{font-size:11px;font-weight:700;letter-spacing:1px;color:#93bdf6;margin-bottom:8px}.body{white-space:pre-wrap}details{margin-top:12px}summary{cursor:pointer;color:#a8cdfb;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;background:#0c1627;padding:12px;border-radius:6px;max-height:300px;overflow:auto}.references{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}.references button{padding:3px 7px;font:11px ui-monospace,monospace}.checks{margin-top:12px;font-size:13px}.composer{padding:18px 22px;border-top:1px solid #293549}textarea{resize:vertical;min-height:80px}#status{min-height:24px;color:#a8cdfb;font-size:13px}#scope{white-space:pre-line}.hint{margin-top:18px}@media(max-width:760px){main{grid-template-columns:1fr}#messages{height:55vh}.examples{flex-direction:row;flex-wrap:wrap}.examples button{flex:1;min-width:120px}}
+:root{box-sizing:border-box;--bg:#eef1f4;--card:#fff;--ink:#17222e;--dim:#4d5b6a;--line:#c5ced8;--go:#1557b0;--on:#fff;--ok:#17663a;--warn:#8a5300;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101821;--card:#19232f;--ink:#e8eef4;--dim:#a8b6c5;--line:#344456;--go:#8ab8ff;--on:#0b1a2e;--ok:#72d39a;--warn:#f0bd68;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:20px}.wrap{max-width:1180px;margin:auto}h1,h2,h3{margin:0}.dim{color:var(--dim)}button,input{font:inherit}button{min-height:42px;padding:0 15px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}button.main,button[aria-selected=true]{background:var(--go);border-color:var(--go);color:var(--on)}button:disabled{opacity:.5;cursor:wait}.tabs,.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}.icm-layout{display:grid;grid-template-columns:390px 1fr;gap:16px}.search{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin:12px 0}.icm-list{display:flex;flex-direction:column;gap:8px;max-height:65vh;overflow:auto}.icm-button{text-align:left;white-space:pre-line;min-height:68px}.icm-button small{display:block;color:var(--dim)}.detail-grid{display:grid;grid-template-columns:130px 1fr;gap:8px 12px}.detail-grid dt{color:var(--dim)}.detail-grid dd{margin:0}.alert-box{border-left:4px solid var(--warn);padding:12px;margin:14px 0;background:color-mix(in srgb,var(--card) 82%,var(--warn));border-radius:6px}.cols{display:flex;gap:16px;align-items:flex-start}.feed{flex:3 1 540px;display:flex;flex-direction:column;gap:10px;min-width:0}.aside{flex:1 1 300px;position:sticky;top:20px}.event{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.event.gate{border:2px solid var(--go)}.event h3{margin:0 0 4px;font-size:14px}.event pre{margin:7px 0 0;font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--dim)}.event p{margin:6px 0 0;color:var(--dim)}.status{font-weight:600}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}.summary div{border:1px solid var(--line);border-radius:7px;padding:9px}.summary small{display:block;color:var(--dim)}.hidden{display:none!important}.step-list{list-style:none;margin:0;padding:0}.step{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.step-status{font-size:11px;text-transform:uppercase;color:var(--dim)}.step.running .step-status{color:var(--go)}.step.done .step-status{color:var(--ok)}.step strong{display:block}.step span{display:block;color:var(--dim);font-size:12px}.result{border-left:4px solid var(--ok);padding-left:12px}.muted-list{color:var(--dim);font-size:12px}@media(max-width:780px){.icm-layout{grid-template-columns:1fr}.cols{flex-direction:column}.aside{position:static;width:100%}}
 </style>
 </head>
 <body>
-<header><div class="badge">READ-ONLY / SYNTHETIC TELEMETRY / LANGCHAIN</div><h1>Payments SRE incident chat</h1><p class="muted">An incident ID, the evidence behind it, and a conversation grounded in your runbook.</p></header>
-<main>
-<aside class="panel">
-<label for="incident">Incident ID</label>
-<input id="incident" list="incident-list" placeholder="P02" value="P02" maxlength="64" autocomplete="off">
-<datalist id="incident-list"></datalist>
-<div class="row"><button id="new-chat" type="button">New chat</button><button id="refresh" type="button" disabled>Refresh evidence</button></div>
-<p id="scope" class="muted">Loading incident catalog...</p>
-<label>Demo incidents</label><div id="examples" class="examples"></div>
-<p class="muted hint">First message: four scoped MCP reads, runbook retrieval, then LLM diagnosis. Follow-ups: the same evidence snapshot plus relevant runbook sections.</p>
-<p class="muted">Refresh re-queries the database. Switching incidents starts a separate chat. Conversations stay in server memory for up to one idle hour.</p>
-</aside>
-<section class="panel chat" aria-label="Incident conversation">
-<div class="chat-head"><strong id="chat-title">Incident P02</strong><span class="muted">Evidence citations are clickable. No remediation actions are executed.</span></div>
-<div id="messages" role="log" aria-live="polite"></div>
-<form id="chat-form" class="composer">
-<label for="question">Your question</label>
-<textarea id="question" maxlength="2000" placeholder="Investigate this incident and explain the likely cause." required></textarea>
-<div class="row"><button class="primary" id="send" type="submit">Investigate incident</button></div>
-<div id="status" role="status" aria-live="polite"></div>
-<span class="muted">Enter to send. Shift+Enter for a new line. Uses the LLM configured in the server terminal.</span>
-</form>
+<div class="wrap">
+<h1>SRE agent at work</h1>
+<p class="dim">Select an ICM, review its scoped evidence, then run the agent. Change actions require approval.</p>
+<nav class="tabs" aria-label="Workspace"><button id="tab-icms" aria-selected="true">Incoming ICMs</button><button id="tab-agent">Agent Run</button></nav>
+<section id="icms-panel">
+<div class="icm-layout">
+<div class="panel"><h2>Open incidents</h2><input id="search" class="search" placeholder="Search ICM, title or severity"><div id="icm-list" class="icm-list"></div></div>
+<div id="icm-detail" class="panel"><p class="dim">Select an ICM to inspect the ticket and telemetry binding.</p></div>
+</div>
 </section>
-</main>
+<section id="agent-panel" class="hidden">
+<div class="cols">
+<div id="feed" class="feed" aria-live="polite"></div>
+<aside class="panel aside"><p id="status" class="status">New incident waiting</p><p id="ticket" class="dim"></p><div id="summary" class="summary"></div><div id="actions" class="row"></div></aside>
+</div>
+</section>
+</div>
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
-let incidents = [], sessionId = null, activeIncident = "P02", busy = false;
-function node(tag, className, value) {const item = document.createElement(tag); if (className) item.className = className; if (value !== undefined) item.textContent = value; return item;}
-function details(parent, title, value) {const block = node("details"); block.append(node("summary", "", title), node("pre", "", value)); parent.append(block); return block;}
-function message(role, text) {const item = node("article", "message " + role); item.append(node("div", "author", role === "user" ? "YOU" : role === "error" ? "REQUEST FAILED" : "SRE AGENT"), node("div", "body", text)); $("messages").append(item); item.scrollIntoView({block:"nearest"}); return item;}
-function updateScope() {const alert = incidents.find(row => row.incident === activeIncident); $("chat-title").textContent = "Incident " + activeIncident; $("scope").textContent = alert ? alert.app + " / " + alert.service + "\n" + alert.start + " to " + alert.end + "\n" + alert.symptom : "Choose a known incident ID from the catalog.";}
-function setBusy(value) {busy = value; for (const id of ["send", "new-chat", "incident", "question"]) $(id).disabled = value; $("refresh").disabled = value || !sessionId; for (const button of $("examples").querySelectorAll("button")) button.disabled = value; $("status").textContent = value ? (sessionId ? "Reading the incident context and preparing a reply..." : "Collecting MCP evidence, retrieving runbook sections, and analyzing...") : "";}
-function reset(id) {if (busy) return; activeIncident = id.trim().toUpperCase(); $("incident").value = activeIncident; sessionId = null; $("messages").replaceChildren(); $("send").textContent = "Investigate incident"; $("refresh").disabled = true; updateScope(); message("assistant", "Enter a question or select Investigate incident to analyze " + activeIncident + "."); $("question").value = "Investigate this incident and explain the likely cause.";}
-function renderReply(data) {
-  const item = message("assistant", data.answer);
-  if (data.next_checks.length) item.append(node("div", "checks", "Next read-only checks:\n" + data.next_checks.map((check, i) => (i + 1) + ". " + check).join("\n")));
-  const sources = new Map(data.brief.evidence.map(row => [row.id, JSON.stringify(row, null, 2)]));
-  for (const section of data.runbooks) sources.set(section.section_id, section.title + "\n\n" + section.text);
-  const refs = node("div", "references");
-  for (const id of [...new Set([...data.citations, ...data.runbook_citations])]) {
-    const button = node("button", "", id); button.type = "button";
-    button.addEventListener("click", () => {const view = details(item, id, sources.get(id) || "Source not present in this reply."); view.open = true; view.scrollIntoView({block:"nearest"});}); refs.append(button);
-  }
-  item.append(refs);
-  details(item, "Collection and analysis activity", data.activity.map(event => event.operation + " / " + event.elapsed_ms + " ms" + (event.observations !== undefined ? " / " + event.observations + " records" : "") + (event.section_ids ? " / " + event.section_ids.join(", ") : "")).join("\n"));
-  details(item, "Evidence snapshot (" + data.brief.evidence.length + " records)", JSON.stringify(data.brief.evidence, null, 2));
-  $("messages").scrollTop = $("messages").scrollHeight;
-}
-async function send(refresh = false) {
-  if (busy) return;
-  const id = $("incident").value.trim().toUpperCase();
-  if (id !== activeIncident) reset(id);
-  const question = refresh ? "Refresh the evidence and reassess the likely cause." : $("question").value.trim();
-  if (!question) {$("question").focus(); return;}
-  message("user", question); setBusy(true);
-  try {
-    const response = await fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({incident_id:activeIncident, message:question, session_id:sessionId, refresh})});
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "HTTP " + response.status);
-    sessionId = data.session_id;
-    if (refresh) {$("messages").replaceChildren(); message("user", question);}
-    renderReply(data); $("question").value = ""; $("send").textContent = "Send follow-up";
-  } catch (error) {message("error", error.message);}
-  finally {setBusy(false); $("question").focus();}
-}
-$("chat-form").addEventListener("submit", event => {event.preventDefault(); send();});
-$("question").addEventListener("keydown", event => {if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {event.preventDefault(); if (!busy) send();}});
-$("incident").addEventListener("change", () => reset($("incident").value));
-$("new-chat").addEventListener("click", () => reset($("incident").value));
-$("refresh").addEventListener("click", () => send(true));
-async function initialize() {
-  setBusy(true);
-  try {
-    const response = await fetch("/api/incidents"); if (!response.ok) throw new Error("Could not load incident catalog."); incidents = await response.json();
-    for (const alert of incidents) {
-      const option = node("option"); option.value = alert.incident; option.label = alert.symptom; $("incident-list").append(option);
-      const button = node("button", "", alert.incident + " - " + alert.symptom); button.type = "button"; button.addEventListener("click", () => reset(alert.incident)); $("examples").append(button);
-    }
-    setBusy(false); reset(activeIncident);
-  } catch (error) {setBusy(false); $("scope").textContent = "Catalog unavailable. Reload the page to retry."; message("error", error.message);}
-}
-initialize();
+const $=id=>document.getElementById(id);
+let icms=[],selected=null,sessionId=null,eventCount=0,approvalTimelineCount=0,busy=false;
+function node(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function tab(name){$("icms-panel").classList.toggle("hidden",name!=="icms");$("agent-panel").classList.toggle("hidden",name!=="agent");$("tab-icms").setAttribute("aria-selected",name==="icms");$("tab-agent").setAttribute("aria-selected",name==="agent")}
+function renderIcms(filter=""){const list=$("icm-list");list.replaceChildren();const q=filter.toLowerCase();for(const icm of icms.filter(x=>!q||(x.id+" "+x.title+" "+x.description+" "+x.severity).toLowerCase().includes(q))){const b=node("button","icm-button");b.setAttribute("aria-selected",selected?.id===icm.id);b.append(node("strong","",icm.id+"  "+icm.severity+"  "+icm.status),node("small","",icm.title));b.onclick=()=>selectIcm(icm);list.append(b)}}
+function selectIcm(icm){selected=icm;renderIcms($("search").value);const p=$("icm-detail");p.replaceChildren(node("h2","",icm.id+" — "+icm.title),node("div","alert-box",icm.description));const dl=node("dl","detail-grid");for(const [k,v] of [["Service",icm.service||"Payment platform"],["Severity",icm.severity],["Status",icm.status],["Created",new Date(icm.created_at).toLocaleString()],["Source",icm.source||"ICM"],["Telemetry",icm.id+".jsonl / CSV / config files"]])dl.append(node("dt","",k),node("dd","",v));p.append(dl,node("p","dim","The agent will read scoped telemetry and runbooks before proposing a change."));const b=node("button","main","Run SRE Agent");b.onclick=run;b.disabled=busy;p.append(b)}
+function card(title,call,result,cls=""){const d=node("div","event "+cls);d.append(node("h3","",title));if(call)d.append(node("pre","",call));d.append(node("p","",result));$("feed").append(d);d.scrollIntoView({block:"nearest"});return d}
+function button(label,fn,main=false){const b=node("button",main?"main":"",label);b.onclick=fn;$("actions").append(b)}
+function progressSteps(){const box=node("div","event");box.append(node("h3","","Live agent steps"));const list=node("ol","step-list");for(const [key,title,text] of [["plan","LLM selects next tool","Choosing between MCP evidence and RAG"],["evidence","Host executes MCP tools","Reading scoped incident telemetry"],["runbook","Retrieve runbook","Loading triage and matching scenario guidance"],["reconcile","Reconcile evidence","Comparing impact, changes, dependencies and financial state"],["diagnose","LLM diagnosis","Naming the leading cause and safe next action"],["policy","Policy approval gate","No change executes without approval"],["verify","Post-approval verification","Reading hidden verification data after approval"]]){const li=node("li","step");li.dataset.step=key;li.append(node("span","step-status","Pending"),node("div","",""));li.children[1].append(node("strong","",title),node("span","",text));list.append(li)}box.append(list);$("feed").append(box);return box}
+function updateProgress(events){const box=$("feed").querySelector(".step-list");if(!box)return;const names=events.map(x=>x.operation||x.event_type);const state={plan:names.includes("llm.select_tool"),evidence:names.some(x=>x.startsWith("mcp.")),runbook:names.includes("runbook.retrieve"),reconcile:names.includes("evidence.reconcile"),diagnose:names.includes("llm.diagnose"),policy:names.includes("remediation_proposed")||names.includes("approval_required"),verify:names.includes("recovery_validated")};const order=["plan","evidence","runbook","reconcile","diagnose","policy","verify"];const firstPending=order.find(key=>!state[key]);for(const row of box.children){const key=row.dataset.step;row.className="step";if(state[key]){row.classList.add("done");row.querySelector(".step-status").textContent="Done"}else{row.classList.add("pending");row.querySelector(".step-status").textContent="Pending"}}if(firstPending){const row=[...box.children].find(x=>x.dataset.step===firstPending);if(row&&!(firstPending==="verify"&&!names.includes("action_executed"))){row.className="step running";row.querySelector(".step-status").textContent="Running"}else if(row&&firstPending==="verify"){row.className="step pending";row.querySelector(".step-status").textContent="Waiting approval"}}const policy=[...box.children].find(x=>x.dataset.step==="policy");if(policy&&state.policy&&!names.includes("action_executed"))policy.querySelector(".step-status").textContent="Waiting approval"}
+function renderEvent(event){const op=event.operation||event.event_type;if(op==="llm.select_tool")card("LLM selected tool","> "+event.action,event.reason);else if(op.startsWith("mcp."))card("MCP read",op,(event.observations??"?")+" records returned");else if(op==="runbook.retrieve")card("RAG lookup","retrieve_runbook",(event.section_ids||[]).join(", "));else if(op==="evidence.reconcile")card("Reconcile evidence","host reconciliation",(event.records||0)+" scoped records normalized");else if(op==="llm.diagnose")card("LLM diagnosis","reasoning",(event.status||"complete")+" / "+(event.confidence||""));else if(op==="remediation_proposed"||op==="approval_required")card(op==="approval_required"?"Approval required":"Proposed action","policy gate",event.summary,"gate");else if(op==="action_executed")card("Approved action","synthetic replay",event.summary);else if(op==="recovery_validated")card("Recovery verified","post-approval data",event.summary);else if(op==="incident_closed"||op==="escalated")card(op==="incident_closed"?"Incident closed":"Escalated","final decision",event.summary,op==="incident_closed"?"result":"gate")}
+async function run(){if(!selected||busy)return;busy=true;tab("agent");$("feed").replaceChildren();$("actions").replaceChildren();$("summary").replaceChildren();$("status").textContent="Agent working";$("ticket").textContent=selected.id+": "+selected.title;eventCount=0;progressSteps();try{const r=await fetch("/api/workflow/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({incident_id:selected.id,message:"Investigate this ICM, select the runbook and propose a safe approved action."})});const job=await r.json();if(!r.ok)throw new Error(job.error||"HTTP "+r.status);sessionId=job.session_id;let delay=250;while(true){await new Promise(x=>setTimeout(x,delay));delay=Math.min(delay+50,750);const s=await fetch("/api/workflow/state?session_id="+encodeURIComponent(sessionId));const state=await s.json();if(!s.ok)throw new Error(state.error||"HTTP "+s.status);for(const event of state.events.slice(eventCount))renderEvent(event);eventCount=state.events.length;updateProgress(state.events);if(state.status==="needs_approval"){showApproval(state.result);break}if(state.status==="complete"||state.status==="escalated"){showResult(state.result);break}if(state.status==="error")throw new Error(state.error||"Workflow failed")}}catch(e){card("Error","",e.message,"gate");$("status").textContent="Failed"}finally{busy=false}}
+function showApproval(result){const a=result.autonomous;approvalTimelineCount=a.timeline?.length||0;$("status").textContent="Needs approval";$("actions").replaceChildren();button("Approve",()=>approve("approve"),true);button("Reject",()=>approve("reject"));renderSummary(a)}
+function renderSummary(a){const box=$("summary");box.replaceChildren();const o=a.outcome||{};for(const [k,v] of [["Status",a.status||""],["Runbook",o.runbook||a.approval?.runbook||""],["Root cause",o.root_cause||""],["Risk",o.risk||""]]){const d=node("div");d.append(node("small","",k),node("div","",String(v)));box.append(d)}}
+function showResult(result){const a=result.autonomous||{};$("status").textContent=a.status==="recovered"?"Mitigated":a.status==="escalated"?"Escalated":"Complete";$("actions").replaceChildren();button("Choose another ICM",()=>tab("icms"));renderSummary(a);card("Agent conclusion","",a.outcome?.root_cause||result.answer||"No safe action was approved.",a.status==="recovered"?"result":"gate")}
+async function approve(decision){if(!sessionId||busy)return;busy=true;$("actions").replaceChildren();try{const r=await fetch("/api/workflow/approval",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,decision})});const result=await r.json();if(!r.ok)throw new Error(result.error||"HTTP "+r.status);const timeline=result.autonomous?.timeline||[];for(const event of timeline){if(!Array.from($("feed").querySelectorAll(".event")).some(el=>el.textContent.includes(event.summary||"__none__")))renderEvent(event)}showResult(result)}catch(e){card("Approval failed","",e.message,"gate")}finally{busy=false}}
+$("tab-icms").onclick=()=>tab("icms");$("tab-agent").onclick=()=>tab("agent");$("search").oninput=e=>renderIcms(e.target.value);
+async function init(){const r=await fetch("/api/icms");if(!r.ok)throw new Error("ICM catalog unavailable");icms=await r.json();renderIcms();if(icms.length)selectIcm(icms[0])}init().catch(e=>card("Catalog error","",e.message,"gate"));
 </script>
 </body>
 </html>

@@ -63,7 +63,10 @@ async def sqlite_connection(path, *, telemetry, database=None):
 class ChatTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.complete = AsyncMock(side_effect=model_reply)
-        self.chat = IncidentChat(complete_factory=lambda: self.complete)
+        self.chat = IncidentChat(
+            complete_factory=lambda: self.complete,
+            active_incidents=[f"P{index:02}" for index in range(1, 7)],
+        )
         self.connection = patch("sre_agent.chat_service.connect", side_effect=sqlite_connection).start()
         self.addCleanup(patch.stopall)
 
@@ -246,7 +249,7 @@ class ChatHTTPTests(unittest.TestCase):
             endpoint = f"http://127.0.0.1:{provider.server_port}/v1"
             chat = IncidentChat(database=database, complete_factory=lambda: OpenAICompatibleCompletion(
                 api_key="local-test-key", model="test-model", endpoint=endpoint,
-            ))
+            ), active_incidents=[f"P{index:02}" for index in range(1, 7)])
             server = ChatServer(("127.0.0.1", 0), chat)
             thread = Thread(target=server.serve_forever, daemon=True)
             thread.start()
@@ -254,8 +257,10 @@ class ChatHTTPTests(unittest.TestCase):
                 with httpx.Client(base_url=f"http://127.0.0.1:{server.server_port}", timeout=60, trust_env=False) as client:
                     page = client.get("/")
                     self.assertEqual(page.status_code, 200)
-                    self.assertIn("Payments SRE incident chat", page.text)
-                    self.assertIn("Refresh evidence", page.text)
+                    self.assertIn("SRE agent at work", page.text)
+                    self.assertIn("Incoming ICMs", page.text)
+                    self.assertEqual(len(client.get("/api/icms").json()), 6)
+                    self.assertEqual(client.get("/api/icms/ICM-48213").json()["id"], "ICM-48213")
                     self.assertNotIn("local-test-key", page.text)
                     self.assertEqual([row["incident"] for row in client.get("/api/incidents").json()],
                                      ["P01", "P02", "P03", "P04", "P05", "P06"])

@@ -14,6 +14,7 @@ from sre_agent.prompts import (
     messages,
     parse_action,
     system_messages,
+    active_runbook_applications,
 )
 
 
@@ -41,6 +42,7 @@ class PromptTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Mandatory host rules", payments)
         self.assertNotIn("Payments application prompt", unknown)
         self.assertEqual(SYSTEM_PROMPT, payments)
+        self.assertEqual(active_runbook_applications(), ("payment-replay",))
 
     def test_sre_and_application_are_separate_for_each_stage(self):
         for stage in ["planning", "threshold_diagnosis", "evidence_diagnosis", "chat_followup"]:

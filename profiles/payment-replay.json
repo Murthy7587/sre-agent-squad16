@@ -1,0 +1,8 @@
+{
+  "app": "payment-replay",
+  "probes": [
+    {"metric": "failure_rate_pct", "above": 2, "hypothesis": "Payment failure rate is elevated"},
+    {"metric": "p95_latency_ms", "above": 2000, "hypothesis": "Checkout latency is above target"},
+    {"metric": "db_pool_used_pct", "above": 90, "hypothesis": "Database connection pool is saturated"}
+  ]
+}

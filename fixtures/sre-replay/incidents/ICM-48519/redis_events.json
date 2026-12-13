@@ -1,0 +1,7 @@
+[
+  {
+    "time": "2026-12-10T19:40:00+05:30",
+    "event": "failover",
+    "detail": "Replica promoted; recent keys not replicated"
+  }
+]

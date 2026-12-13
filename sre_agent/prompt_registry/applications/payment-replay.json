@@ -1,0 +1,10 @@
+{
+  "app": "payment-replay",
+  "services": ["payment-service", "api-gateway", "bank-connector", "ledger-consumer", "database", "redis", "payments"],
+  "dependencies": {
+    "api-gateway": ["payment-service"],
+    "payment-service": ["bank-connector", "database", "redis", "ledger-consumer"],
+    "ledger-consumer": ["database"],
+    "payments": []
+  }
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "trace_id": "17bf87ab92caa7b7",
+    "txn_id": "TXN100386",
+    "version": "v2.15.0",
+    "status": "ERROR",
+    "spans": [
+      {
+        "name": "api-gateway",
+        "duration_ms": 48,
+        "status": "ERROR"
+      },
+      {
+        "name": "auth-service",
+        "duration_ms": 18,
+        "status": "OK"
+      },
+      {
+        "name": "payment-service.PaymentRequestMapper.toUpiRequest",
+        "duration_ms": 2,
+        "status": "ERROR",
+        "error_code": "MCC_NULL_POINTER"
+      }
+    ],
+    "note": "bank-connector was never called"
+  },
+  {
+    "trace_id": "a5d08e8aeed42657",
+    "txn_id": "TXN100388",
+    "version": "v2.15.0",
+    "status": "ERROR",
+    "spans": [
+      {
+        "name": "api-gateway",
+        "duration_ms": 48,
+        "status": "ERROR"
+      },
+      {
+        "name": "auth-service",
+        "duration_ms": 18,
+        "status": "OK"
+      },
+      {
+        "name": "payment-service.PaymentRequestMapper.toUpiRequest",
+        "duration_ms": 2,
+        "status": "ERROR",
+        "error_code": "MCC_NULL_POINTER"
+      }
+    ],
+    "note": "bank-connector was never called"
+  },
+  {
+    "trace_id": "7ecb52f6966de295",
+    "txn_id": "TXN100401",
+    "version": "v2.15.0",
+    "status": "ERROR",
+    "spans": [
+      {
+        "name": "api-gateway",
+        "duration_ms": 48,
+        "status": "ERROR"
+      },
+      {
+        "name": "auth-service",
+        "duration_ms": 18,
+        "status": "OK"
+      },
+      {
+        "name": "payment-service.PaymentRequestMapper.toUpiRequest",
+        "duration_ms": 2,
+        "status": "ERROR",
+        "error_code": "MCC_NULL_POINTER"
+      }
+    ],
+    "note": "bank-connector was never called"
+  },
+  {
+    "trace_id": "cbca3c49abe44f06",
+    "txn_id": "TXN100404",
+    "version": "v2.15.0",
+    "status": "ERROR",
+    "spans": [
+      {
+        "name": "api-gateway",
+        "duration_ms": 48,
+        "status": "ERROR"
+      },
+      {
+        "name": "auth-service",
+        "duration_ms": 18,
+        "status": "OK"
+      },
+      {
+        "name": "payment-service.PaymentRequestMapper.toUpiRequest",
+        "duration_ms": 2,
+        "status": "ERROR",
+        "error_code": "MCC_NULL_POINTER"
+      }
+    ],
+    "note": "bank-connector was never called"
+  },
+  {
+    "trace_id": "b8c0ca16f2cb1572",
+    "txn_id": "TXN100405",
+    "version": "v2.15.0",
+    "status": "ERROR",
+    "spans": [
+      {
+        "name": "api-gateway",
+        "duration_ms": 48,
+        "status": "ERROR"
+      },
+      {
+        "name": "auth-service",
+        "duration_ms": 18,
+        "status": "OK"
+      },
+      {
+        "name": "payment-service.PaymentRequestMapper.toUpiRequest",
+        "duration_ms": 2,
+        "status": "ERROR",
+        "error_code": "MCC_NULL_POINTER"
+      }
+    ],
+    "note": "bank-connector was never called"
+  }
+]

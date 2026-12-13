@@ -1,0 +1,200 @@
+{"timestamp": "2026-12-10T19:35:00+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700000"}
+{"timestamp": "2026-12-10T19:35:04+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700001"}
+{"timestamp": "2026-12-10T19:35:09+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700002"}
+{"timestamp": "2026-12-10T19:35:13+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700003"}
+{"timestamp": "2026-12-10T19:35:18+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700004"}
+{"timestamp": "2026-12-10T19:35:22+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700005"}
+{"timestamp": "2026-12-10T19:35:27+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700006"}
+{"timestamp": "2026-12-10T19:35:31+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700007"}
+{"timestamp": "2026-12-10T19:35:36+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700008"}
+{"timestamp": "2026-12-10T19:35:40+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700009"}
+{"timestamp": "2026-12-10T19:35:45+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700010"}
+{"timestamp": "2026-12-10T19:35:49+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700011"}
+{"timestamp": "2026-12-10T19:35:54+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700012"}
+{"timestamp": "2026-12-10T19:35:58+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700013"}
+{"timestamp": "2026-12-10T19:36:03+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700014"}
+{"timestamp": "2026-12-10T19:36:07+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700015"}
+{"timestamp": "2026-12-10T19:36:12+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700016"}
+{"timestamp": "2026-12-10T19:36:16+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700017"}
+{"timestamp": "2026-12-10T19:36:21+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700018"}
+{"timestamp": "2026-12-10T19:36:25+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700019"}
+{"timestamp": "2026-12-10T19:36:30+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700020"}
+{"timestamp": "2026-12-10T19:36:34+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700021"}
+{"timestamp": "2026-12-10T19:36:39+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700022"}
+{"timestamp": "2026-12-10T19:36:43+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700023"}
+{"timestamp": "2026-12-10T19:36:48+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700024"}
+{"timestamp": "2026-12-10T19:36:52+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700025"}
+{"timestamp": "2026-12-10T19:36:57+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700026"}
+{"timestamp": "2026-12-10T19:37:01+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700027"}
+{"timestamp": "2026-12-10T19:37:06+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700028"}
+{"timestamp": "2026-12-10T19:37:10+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700029"}
+{"timestamp": "2026-12-10T19:37:15+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700030"}
+{"timestamp": "2026-12-10T19:37:19+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700031"}
+{"timestamp": "2026-12-10T19:37:24+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700032"}
+{"timestamp": "2026-12-10T19:37:28+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700033"}
+{"timestamp": "2026-12-10T19:37:33+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700034"}
+{"timestamp": "2026-12-10T19:37:37+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700035"}
+{"timestamp": "2026-12-10T19:37:42+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700036"}
+{"timestamp": "2026-12-10T19:37:46+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700037"}
+{"timestamp": "2026-12-10T19:37:51+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700038"}
+{"timestamp": "2026-12-10T19:37:55+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700039"}
+{"timestamp": "2026-12-10T19:38:00+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700040"}
+{"timestamp": "2026-12-10T19:38:04+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700041"}
+{"timestamp": "2026-12-10T19:38:09+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700042"}
+{"timestamp": "2026-12-10T19:38:13+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700043"}
+{"timestamp": "2026-12-10T19:38:18+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700044"}
+{"timestamp": "2026-12-10T19:38:22+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700045"}
+{"timestamp": "2026-12-10T19:38:27+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700046"}
+{"timestamp": "2026-12-10T19:38:31+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700047"}
+{"timestamp": "2026-12-10T19:38:36+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700048"}
+{"timestamp": "2026-12-10T19:38:40+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700049"}
+{"timestamp": "2026-12-10T19:38:45+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700050"}
+{"timestamp": "2026-12-10T19:38:49+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700051"}
+{"timestamp": "2026-12-10T19:38:54+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700052"}
+{"timestamp": "2026-12-10T19:38:58+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700053"}
+{"timestamp": "2026-12-10T19:39:03+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700054"}
+{"timestamp": "2026-12-10T19:39:07+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700055"}
+{"timestamp": "2026-12-10T19:39:12+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700056"}
+{"timestamp": "2026-12-10T19:39:16+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700057"}
+{"timestamp": "2026-12-10T19:39:21+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700058"}
+{"timestamp": "2026-12-10T19:39:25+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700059"}
+{"timestamp": "2026-12-10T19:39:30+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700060"}
+{"timestamp": "2026-12-10T19:39:34+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700061"}
+{"timestamp": "2026-12-10T19:39:39+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700062"}
+{"timestamp": "2026-12-10T19:39:43+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700063"}
+{"timestamp": "2026-12-10T19:39:48+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700064"}
+{"timestamp": "2026-12-10T19:39:52+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700065"}
+{"timestamp": "2026-12-10T19:39:57+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700066"}
+{"timestamp": "2026-12-10T19:40:01+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700067"}
+{"timestamp": "2026-12-10T19:40:06+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700068"}
+{"timestamp": "2026-12-10T19:40:10+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700069"}
+{"timestamp": "2026-12-10T19:40:15+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700070"}
+{"timestamp": "2026-12-10T19:40:19+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700071"}
+{"timestamp": "2026-12-10T19:40:24+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700072"}
+{"timestamp": "2026-12-10T19:40:28+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700073"}
+{"timestamp": "2026-12-10T19:40:33+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700074"}
+{"timestamp": "2026-12-10T19:40:37+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700075"}
+{"timestamp": "2026-12-10T19:40:42+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700076"}
+{"timestamp": "2026-12-10T19:40:46+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700077"}
+{"timestamp": "2026-12-10T19:40:51+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700078"}
+{"timestamp": "2026-12-10T19:40:55+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700079"}
+{"timestamp": "2026-12-10T19:41:00+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700080"}
+{"timestamp": "2026-12-10T19:41:04+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700081"}
+{"timestamp": "2026-12-10T19:41:09+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700082"}
+{"timestamp": "2026-12-10T19:41:13+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700083"}
+{"timestamp": "2026-12-10T19:41:18+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700084"}
+{"timestamp": "2026-12-10T19:41:22+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700085"}
+{"timestamp": "2026-12-10T19:41:27+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700086"}
+{"timestamp": "2026-12-10T19:41:31+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700087"}
+{"timestamp": "2026-12-10T19:41:36+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700088"}
+{"timestamp": "2026-12-10T19:41:40+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700089"}
+{"timestamp": "2026-12-10T19:41:45+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700090"}
+{"timestamp": "2026-12-10T19:41:49+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700091"}
+{"timestamp": "2026-12-10T19:41:54+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700092"}
+{"timestamp": "2026-12-10T19:41:58+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700093"}
+{"timestamp": "2026-12-10T19:42:03+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700094"}
+{"timestamp": "2026-12-10T19:42:07+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700095"}
+{"timestamp": "2026-12-10T19:42:12+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700096"}
+{"timestamp": "2026-12-10T19:42:16+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700097"}
+{"timestamp": "2026-12-10T19:42:21+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700098"}
+{"timestamp": "2026-12-10T19:42:25+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700099"}
+{"timestamp": "2026-12-10T19:42:30+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700100"}
+{"timestamp": "2026-12-10T19:42:34+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700101"}
+{"timestamp": "2026-12-10T19:42:39+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700102"}
+{"timestamp": "2026-12-10T19:42:43+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700103"}
+{"timestamp": "2026-12-10T19:42:48+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700104"}
+{"timestamp": "2026-12-10T19:42:52+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700105"}
+{"timestamp": "2026-12-10T19:42:57+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700106"}
+{"timestamp": "2026-12-10T19:43:01+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700107"}
+{"timestamp": "2026-12-10T19:43:06+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700108"}
+{"timestamp": "2026-12-10T19:43:10+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700109"}
+{"timestamp": "2026-12-10T19:43:15+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700110"}
+{"timestamp": "2026-12-10T19:43:19+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700111"}
+{"timestamp": "2026-12-10T19:43:24+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700112"}
+{"timestamp": "2026-12-10T19:43:28+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700113"}
+{"timestamp": "2026-12-10T19:43:33+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700114"}
+{"timestamp": "2026-12-10T19:43:37+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700115"}
+{"timestamp": "2026-12-10T19:43:42+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700116"}
+{"timestamp": "2026-12-10T19:43:46+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700117"}
+{"timestamp": "2026-12-10T19:43:51+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700118"}
+{"timestamp": "2026-12-10T19:43:55+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700119"}
+{"timestamp": "2026-12-10T19:44:00+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700120"}
+{"timestamp": "2026-12-10T19:44:04+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700121"}
+{"timestamp": "2026-12-10T19:44:09+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700122"}
+{"timestamp": "2026-12-10T19:44:13+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700123"}
+{"timestamp": "2026-12-10T19:44:18+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700124"}
+{"timestamp": "2026-12-10T19:44:22+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700125"}
+{"timestamp": "2026-12-10T19:44:27+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700126"}
+{"timestamp": "2026-12-10T19:44:31+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700127"}
+{"timestamp": "2026-12-10T19:44:36+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700128"}
+{"timestamp": "2026-12-10T19:44:40+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700129"}
+{"timestamp": "2026-12-10T19:44:45+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700130"}
+{"timestamp": "2026-12-10T19:44:49+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700131"}
+{"timestamp": "2026-12-10T19:44:54+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700132"}
+{"timestamp": "2026-12-10T19:44:58+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700133"}
+{"timestamp": "2026-12-10T19:45:03+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700134"}
+{"timestamp": "2026-12-10T19:45:07+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700135"}
+{"timestamp": "2026-12-10T19:45:12+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700136"}
+{"timestamp": "2026-12-10T19:45:16+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700137"}
+{"timestamp": "2026-12-10T19:45:21+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700138"}
+{"timestamp": "2026-12-10T19:45:25+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700139"}
+{"timestamp": "2026-12-10T19:45:30+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700140"}
+{"timestamp": "2026-12-10T19:45:34+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700141"}
+{"timestamp": "2026-12-10T19:45:39+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700142"}
+{"timestamp": "2026-12-10T19:45:43+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700143"}
+{"timestamp": "2026-12-10T19:45:48+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700144"}
+{"timestamp": "2026-12-10T19:45:52+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700145"}
+{"timestamp": "2026-12-10T19:45:57+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700146"}
+{"timestamp": "2026-12-10T19:46:01+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700147"}
+{"timestamp": "2026-12-10T19:46:06+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700148"}
+{"timestamp": "2026-12-10T19:46:10+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700149"}
+{"timestamp": "2026-12-10T19:46:15+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700150"}
+{"timestamp": "2026-12-10T19:46:19+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700151"}
+{"timestamp": "2026-12-10T19:46:24+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700152"}
+{"timestamp": "2026-12-10T19:46:28+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700153"}
+{"timestamp": "2026-12-10T19:46:33+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700154"}
+{"timestamp": "2026-12-10T19:46:37+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700155"}
+{"timestamp": "2026-12-10T19:46:42+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700156"}
+{"timestamp": "2026-12-10T19:46:46+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700157"}
+{"timestamp": "2026-12-10T19:46:51+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700158"}
+{"timestamp": "2026-12-10T19:46:55+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700159"}
+{"timestamp": "2026-12-10T19:47:00+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700160"}
+{"timestamp": "2026-12-10T19:47:04+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700161"}
+{"timestamp": "2026-12-10T19:47:09+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700162"}
+{"timestamp": "2026-12-10T19:47:13+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700163"}
+{"timestamp": "2026-12-10T19:47:18+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700164"}
+{"timestamp": "2026-12-10T19:47:22+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700165"}
+{"timestamp": "2026-12-10T19:47:27+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700166"}
+{"timestamp": "2026-12-10T19:47:31+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700167"}
+{"timestamp": "2026-12-10T19:47:36+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700168"}
+{"timestamp": "2026-12-10T19:47:40+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700169"}
+{"timestamp": "2026-12-10T19:47:45+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700170"}
+{"timestamp": "2026-12-10T19:47:49+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700171"}
+{"timestamp": "2026-12-10T19:47:54+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700172"}
+{"timestamp": "2026-12-10T19:47:58+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700173"}
+{"timestamp": "2026-12-10T19:48:03+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700174"}
+{"timestamp": "2026-12-10T19:48:07+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700175"}
+{"timestamp": "2026-12-10T19:48:12+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700176"}
+{"timestamp": "2026-12-10T19:48:16+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700177"}
+{"timestamp": "2026-12-10T19:48:21+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700178"}
+{"timestamp": "2026-12-10T19:48:25+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700179"}
+{"timestamp": "2026-12-10T19:48:30+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700180"}
+{"timestamp": "2026-12-10T19:48:34+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700181"}
+{"timestamp": "2026-12-10T19:48:39+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700182"}
+{"timestamp": "2026-12-10T19:48:43+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700183"}
+{"timestamp": "2026-12-10T19:48:48+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700184"}
+{"timestamp": "2026-12-10T19:48:52+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700185"}
+{"timestamp": "2026-12-10T19:48:57+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700186"}
+{"timestamp": "2026-12-10T19:49:01+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700187"}
+{"timestamp": "2026-12-10T19:49:06+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700188"}
+{"timestamp": "2026-12-10T19:49:10+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700189"}
+{"timestamp": "2026-12-10T19:49:15+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700190"}
+{"timestamp": "2026-12-10T19:49:19+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700191"}
+{"timestamp": "2026-12-10T19:49:24+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700192"}
+{"timestamp": "2026-12-10T19:49:28+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700193"}
+{"timestamp": "2026-12-10T19:49:33+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700194"}
+{"timestamp": "2026-12-10T19:49:37+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700195"}
+{"timestamp": "2026-12-10T19:49:42+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700196"}
+{"timestamp": "2026-12-10T19:49:46+05:30", "level": "WARN", "service": "payment-service", "message": "Idempotency key not found in Redis; processing request", "txn_id": "TXN700197"}
+{"timestamp": "2026-12-10T19:49:51+05:30", "level": "INFO", "service": "api-gateway", "message": "Client retry received for existing order", "txn_id": "TXN700198"}
+{"timestamp": "2026-12-10T19:49:55+05:30", "level": "INFO", "service": "payment-service", "message": "Payment processed", "txn_id": "TXN700199"}

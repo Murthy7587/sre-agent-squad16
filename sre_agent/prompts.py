@@ -27,6 +27,27 @@ def application_resource(app, key):
     return _safe_registry_file(application[key]).read_text(encoding="utf-8")
 
 
+def active_demo_incidents():
+    manifest = json.loads(_safe_registry_file("manifest.json").read_text(encoding="utf-8"))
+    incidents = manifest.get("active_demo_incidents")
+    if (
+        not isinstance(incidents, list)
+        or not incidents
+        or any(not isinstance(value, str) or not value.strip() for value in incidents)
+        or len(set(incidents)) != len(incidents)
+    ):
+        raise ValueError("prompt manifest has an invalid active_demo_incidents list")
+    return tuple(incidents)
+
+
+def active_runbook_applications():
+    manifest = json.loads(_safe_registry_file("manifest.json").read_text(encoding="utf-8"))
+    apps = manifest.get("active_runbook_applications")
+    if not isinstance(apps, list) or not apps:
+        raise ValueError("prompt manifest has an invalid active_runbook_applications list")
+    return tuple(apps)
+
+
 def system_messages(app=None, customer_id=None, stage="planning", response_schema=None):
     """Keep host instructions separate from allowlisted domain guidance."""
     manifest_path = _safe_registry_file("manifest.json")

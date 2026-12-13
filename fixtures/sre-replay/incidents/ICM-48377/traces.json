@@ -1,0 +1,22 @@
+[
+  {
+    "txn_id": "TXN554131",
+    "spans": [
+      {
+        "name": "bank-connector.debit",
+        "status": "OK",
+        "duration_ms": 172
+      },
+      {
+        "name": "payment-service.publish",
+        "status": "OK",
+        "partition": 3,
+        "offset": 881215
+      },
+      {
+        "name": "ledger-consumer.process",
+        "status": "NOT_STARTED"
+      }
+    ]
+  }
+]

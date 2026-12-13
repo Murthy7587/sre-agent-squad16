@@ -7,17 +7,25 @@ runbook sections, and asks the configured LLM for a cited diagnosis.
 
 ## Incident chatbot: LangChain + MCP + LLM
 
-Enter an incident ID (P01-P06), get an evidence-backed diagnosis, then ask
+The active replay UI contains six ICMs from `fixtures/sre-replay/`. Select an
+incident, review its ticket, then click **Run SRE Agent**. The live feed shows
+adaptive MCP/RAG investigation and an approval gate before any proposed change.
+After approval, only the hidden `after_approval/` verification data is revealed.
+
+P01-P06 remain development fixtures; direct CLI/evaluation paths can still use them, but
+the active browser catalog exposes the replay ICMs.
 follow-up questions. Start from the project root in the terminal containing
 your `SRE_AGENT_LLM_API_KEY`, `SRE_AGENT_LLM_MODEL` and optional provider endpoint:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe fixtures\evidence\build.py
+.\.venv\Scripts\python.exe fixtures\sre-replay\build.py
 .\.venv\Scripts\python.exe -m sre_agent.chat --database fixtures\evidence\telemetry.db
 ```
 
-Open **http://127.0.0.1:8766**, select **P02**, and click **Investigate incident**.
+Open **http://127.0.0.1:8766**, select an ICM, review its details and click
+**Run SRE Agent**.
 Try follow-ups such as "Why not processor latency?", "What evidence supports
 the configuration change?", or "What should I check next?" Click an evidence or
 runbook citation to inspect its source. P04-P06 demonstrate authentication-policy,

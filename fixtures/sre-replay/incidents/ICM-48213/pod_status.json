@@ -1,0 +1,44 @@
+{
+  "captured_at": "2026-12-10T14:08:00+05:30",
+  "deployment": "payment-service",
+  "desired": 6,
+  "ready": 6,
+  "pods": [
+    {
+      "name": "payment-service-7d9f-a",
+      "version": "v2.15.0",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-7d9f-b",
+      "version": "v2.15.0",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-7d9f-c",
+      "version": "v2.15.0",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-7d9f-d",
+      "version": "v2.15.0",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-7d9f-e",
+      "version": "v2.15.0",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-7d9f-f",
+      "version": "v2.15.0",
+      "status": "Running",
+      "restarts": 0
+    }
+  ]
+}

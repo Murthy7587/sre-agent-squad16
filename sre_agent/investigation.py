@@ -1,6 +1,7 @@
 """Deterministic evidence collection followed by one grounded LLM diagnosis."""
 import json
 
+from .adaptive import select_action
 from .prompts import application_resource, system_messages
 from .rag import retrieve_sections
 from .telemetry import TOOLS, ApplicationPack, EvidenceBrief, EvidenceDiagnosis
@@ -38,7 +39,8 @@ def compact_evidence(records, max_chars=50000):
 
 
 async def investigate_evidence(profile, alert, read, complete, limit=4,
-                               customer_id=None, run_trace=None, question=None):
+                               customer_id=None, run_trace=None, question=None,
+                               adaptive=False):
     if profile.app != alert.app:
         raise ValueError("alert and profile apps differ")
     if not 1 <= limit <= 16:
@@ -47,12 +49,12 @@ async def investigate_evidence(profile, alert, read, complete, limit=4,
     if pack.app != alert.app or alert.service not in pack.services:
         raise ValueError("alert service is outside the registered application pack")
     trace = run_trace or RunTrace()
-    records, gaps, seen = [], [], set()
+    records, gaps, seen, sections = [], [], set(), []
     calls = 0
-    for tool, kind in TOOLS.items():
-        if calls == limit:
-            gaps.append(f"tool budget exhausted; not read: {', '.join(list(TOOLS)[calls:])}")
-            break
+
+    async def read_scoped(tool):
+        nonlocal calls
+        kind = TOOLS[tool]
         calls += 1
         with trace.span(f"mcp.{tool}") as event:
             batch = await read(tool, alert, tuple(pack.services))
@@ -70,12 +72,90 @@ async def investigate_evidence(profile, alert, read, complete, limit=4,
                 raise ValueError("duplicate evidence ID")
             seen.add(row.id)
             records.append(row)
-    observations, supplied = compact_evidence(records)
+        return batch
+
+    if adaptive:
+        called, history, rounds = set(), [], 0
+        while rounds < 8:
+            rounds += 1
+            observations, supplied = compact_evidence(records)
+            available = [
+                tool for tool in TOOLS
+                if tool not in called and calls < limit
+            ]
+            if not sections:
+                available.append("retrieve_runbook")
+            available.append("stop")
+            with trace.span("llm.select_tool") as event:
+                action = await select_action(
+                    alert.app, alert, pack, complete, available, observations,
+                    gaps, sections, history, customer_id=customer_id,
+                )
+                event.update(action=action.action, reason=action.reason)
+            if action.action == "stop":
+                if not records or not sections:
+                    history.append({
+                        "action": "stop",
+                        "reason": action.reason,
+                        "result": "rejected: require one evidence read and RAG",
+                    })
+                    continue
+                history.append({
+                    "action": "stop", "reason": action.reason, "result": "accepted",
+                })
+                break
+            called.add(action.action)
+            if action.action in TOOLS:
+                batch = await read_scoped(action.action)
+                history.append({
+                    "action": action.action,
+                    "reason": action.reason,
+                    "result": f"{len(batch.records)} observations; total={batch.total}",
+                })
+            else:
+                with trace.span("runbook.retrieve") as event:
+                    sections = retrieve_sections(alert.app, alert.symptom, supplied, gaps)
+                    event["section_ids"] = [section.section_id for section in sections]
+                history.append({
+                    "action": "retrieve_runbook",
+                    "reason": action.reason,
+                    "result": [section.section_id for section in sections],
+                })
+        else:
+            gaps.append("adaptive investigation planning budget exhausted before stop")
+        observations, supplied = compact_evidence(records)
+        if not sections:
+            with trace.span("runbook.retrieve") as event:
+                sections = retrieve_sections(alert.app, alert.symptom, supplied, gaps)
+                event["section_ids"] = [section.section_id for section in sections]
+                event["forced_by_host"] = True
+            gaps.append("runbook retrieval forced after adaptive planner omitted it")
+    else:
+        for tool in TOOLS:
+            if calls == limit:
+                gaps.append(f"tool budget exhausted; not read: {', '.join(list(TOOLS)[calls:])}")
+                break
+            await read_scoped(tool)
+        observations, supplied = compact_evidence(records)
+        with trace.span("runbook.retrieve") as event:
+            sections = retrieve_sections(alert.app, alert.symptom, supplied, gaps)
+            event["section_ids"] = [section.section_id for section in sections]
     if len(supplied) != len(records):
         gaps.append(f"context budget: omitted {len(records) - len(supplied)} collected records")
-    with trace.span("runbook.retrieve") as event:
-        sections = retrieve_sections(alert.app, alert.symptom, supplied, gaps)
-        event["section_ids"] = [section.section_id for section in sections]
+    evidence_reconciliation = None
+    if alert.app == "payment-replay":
+        with trace.span("evidence.reconcile") as event:
+            evidence_reconciliation = {
+                "records": len(supplied),
+                "kinds": {
+                    kind: sum(row.kind == kind for row in supplied)
+                    for kind in ("log", "metric", "trace", "deployment")
+                },
+                "services": sorted({row.service for row in supplied}),
+                "metrics": sorted({row.metric for row in supplied if row.metric}),
+                "gaps": list(gaps),
+            }
+            event.update(**evidence_reconciliation)
     thresholds = {probe.metric: probe.above for probe in profile.probes}
     context = {
         "alert": alert.model_dump(mode="json"),
@@ -90,6 +170,8 @@ async def investigate_evidence(profile, alert, read, complete, limit=4,
         "evidence_gaps": gaps,
         "runbook_excerpts": [section.model_dump() for section in sections],
     }
+    if evidence_reconciliation is not None:
+        context["evidence_reconciliation"] = evidence_reconciliation
     if question is not None:
         context["operator_question"] = question
     request = system_messages(

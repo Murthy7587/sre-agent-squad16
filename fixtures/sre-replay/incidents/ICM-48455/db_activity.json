@@ -1,0 +1,132 @@
+{
+  "captured_at": "2026-12-10T16:14:00+05:30",
+  "max_connections_in_pool": 20,
+  "sessions": [
+    {
+      "pid": 4100,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 650,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4101,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 649,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4102,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 648,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4103,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 647,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4104,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 646,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4105,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 645,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4106,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 644,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4107,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 643,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4108,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 642,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4109,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 641,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4110,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 640,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4111,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 639,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4112,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 638,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4113,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 637,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4114,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 636,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4115,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 635,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4116,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 634,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    },
+    {
+      "pid": 4117,
+      "application_name": "settlement-report-job",
+      "state": "active",
+      "duration_s": 633,
+      "query": "SELECT ... FROM transactions JOIN settlements ... (read only)"
+    }
+  ]
+}

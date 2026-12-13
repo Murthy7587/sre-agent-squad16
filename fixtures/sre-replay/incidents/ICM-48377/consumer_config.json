@@ -1,0 +1,7 @@
+{
+  "group": "ledger-consumer",
+  "retries": "unlimited",
+  "dead_letter_queue": "payment.succeeded.dlq",
+  "auto_send_to_dlq": false,
+  "ledger_write": "upsert on txn_id (idempotent)"
+}
