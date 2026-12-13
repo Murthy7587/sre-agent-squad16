@@ -1,0 +1,15 @@
+{
+  "partition": 3,
+  "offset": 881204,
+  "key": "TXN554120",
+  "headers": {
+    "producer": "partner-checkout-adapter"
+  },
+  "value": {
+    "event": "payment.succeeded",
+    "txn_id": "TXN554120",
+    "amount": "1,250.00",
+    "currency": "INR",
+    "method": "UPI"
+  }
+}

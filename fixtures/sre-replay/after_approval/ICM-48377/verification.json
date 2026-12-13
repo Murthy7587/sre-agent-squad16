@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-10T14:35:00+05:30",
+  "dlq_messages": 1,
+  "pending_orders": 1,
+  "duplicate_ledger_entries": 0,
+  "manual_reconciliation": [
+    "TXN554120"
+  ]
+}

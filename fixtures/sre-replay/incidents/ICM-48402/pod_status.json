@@ -1,0 +1,37 @@
+{
+  "desired": 6,
+  "ready": 6,
+  "autoscaler_max": 12,
+  "pods": [
+    {
+      "name": "payment-service-0",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-1",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-2",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-3",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-4",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "payment-service-5",
+      "status": "Running",
+      "restarts": 0
+    }
+  ]
+}

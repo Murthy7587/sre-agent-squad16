@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-12-10T14:12:00+05:30",
+  "deployment": "ledger-consumer",
+  "desired": 3,
+  "ready": 3,
+  "pods": [
+    {
+      "name": "ledger-consumer-a",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "ledger-consumer-b",
+      "status": "Running",
+      "restarts": 0
+    },
+    {
+      "name": "ledger-consumer-c",
+      "status": "Running",
+      "restarts": 0
+    }
+  ]
+}

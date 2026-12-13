@@ -1,0 +1,24 @@
+[
+  {
+    "time": "2026-12-10T13:42:00+05:30",
+    "service": "notification-service",
+    "type": "config_change",
+    "detail": "SMS template updated"
+  },
+  {
+    "time": "2026-12-10T14:00:00+05:30",
+    "completed": "2026-12-10T14:04:00+05:30",
+    "service": "payment-service",
+    "type": "deployment",
+    "from_version": "v2.14.0",
+    "to_version": "v2.15.0",
+    "from_revision": 41,
+    "to_revision": 42,
+    "db_migration": false,
+    "breaking_api_change": false,
+    "changelog": [
+      "Refactor UPI request mapper",
+      "Add merchant category code to UPI payload"
+    ]
+  }
+]

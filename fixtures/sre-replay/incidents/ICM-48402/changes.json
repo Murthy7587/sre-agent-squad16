@@ -1,0 +1,14 @@
+[
+  {
+    "time": "2026-12-10T11:16:00+05:30",
+    "completed": "2026-12-10T11:21:00+05:30",
+    "service": "payment-service",
+    "type": "deployment",
+    "from_version": "v2.15.0",
+    "to_version": "v2.15.1",
+    "db_migration": false,
+    "changelog": [
+      "Update receipt wording"
+    ]
+  }
+]

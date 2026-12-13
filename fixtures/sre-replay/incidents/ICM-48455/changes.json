@@ -1,0 +1,8 @@
+[
+  {
+    "time": "2026-12-10T16:03:00+05:30",
+    "service": "settlement-report-job",
+    "type": "manual_job_run",
+    "detail": "Full month report"
+  }
+]
